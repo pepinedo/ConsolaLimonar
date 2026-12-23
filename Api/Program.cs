@@ -12,15 +12,15 @@ builder.Services.AddControllers();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Aplicacion", policy =>
-        policy.WithOrigins("https://localhost:7182")
+        policy.AllowAnyOrigin()
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
 
 var app = builder.Build();
 
+app.UseCors("Aplicacion");
 app.UseAuthorization();
 app.MapControllers();
-app.UseCors("Aplicacion");
 
 app.Run();
