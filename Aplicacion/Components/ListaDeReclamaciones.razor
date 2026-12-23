@@ -1,0 +1,26 @@
+﻿@using Data.Models
+@inject HttpClient _httpClient
+
+<h3>ListaDeReclamaciones</h3>
+
+@foreach (var reclamacion in reclamaciones)
+{
+    <h5>@reclamacion.UserName</h5>
+    <p>@reclamacion.Description</p>
+}
+
+@code {
+    List<Reclamation> reclamaciones = new List<Reclamation>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var reclamacionResults = await _httpClient.GetFromJsonAsync<Reclamation[]>("api/reclamation/getallreclamations");
+            reclamaciones = reclamacionResults?.ToList() ?? new List<Reclamation>();
+        }
+        catch (Exception ex)
+        {                
+        }
+    }
+}

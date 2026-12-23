@@ -6,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddDbContext<DataContext>();
 builder.Services.AddScoped<UserManager>();
+builder.Services.AddScoped<ReclamationManager>();
 
 builder.Services.AddControllers();
 

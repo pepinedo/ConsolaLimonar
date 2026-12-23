@@ -1,0 +1,36 @@
+﻿@using Data.Models
+@inject HttpClient _httpClient
+
+<h3>CrearReclamacion</h3>
+
+<EditForm Model="@newReclamationForm" OnValidSubmit="@HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <div class="form-group">
+        <label for="userName">Nombre de usuario:</label>
+        <InputText id="userName" class="form-control" @bind-Value="newReclamationForm.UserName" />
+    </div>
+    <div class="form-group">
+        <label for="description">Descripción:</label>
+        <InputTextArea id="description" class="form-control" @bind-Value="newReclamationForm.Description" />
+    </div>
+    <button type="submit" class="btn btn-primary">Crear Reclamación</button>
+</EditForm>
+
+@code {
+    private Reclamation newReclamationForm = new Reclamation();
+
+private async Task HandleValidSubmit()
+    {
+        var response = await _httpClient.PostAsJsonAsync("api/reclamation/createreclamation", newReclamationForm);
+        if (response.IsSuccessStatusCode)
+        {
+            // TODO: mensaje de exito o redirigir a otra página
+            newReclamationForm = new Reclamation();
+        }
+        else
+        {
+            // TODO: Manejar el error, por ejemplo, mostrar un mensaje de error
+        }
+    }
+}

@@ -1,0 +1,27 @@
+﻿@page "/reclamaciones"
+@using Aplicacion.Components
+
+<h3>Reclamaciones</h3>
+
+<div>
+    <button class="btn btn-primary" @onclick="@(() => reclamacionesTabOption = ReclamacionesTabOption.Lista)">Lista de Reclamaciones</button>
+    <button class="btn btn-secondary" @onclick="@(() => reclamacionesTabOption = ReclamacionesTabOption.Crear)">Crear Reclamación</button>
+</div>
+@if(reclamacionesTabOption == ReclamacionesTabOption.Lista)
+{
+    <ListaDeReclamaciones />
+}
+else if(reclamacionesTabOption == ReclamacionesTabOption.Crear)
+{
+    <CrearReclamacion />
+}
+
+@code {
+    enum ReclamacionesTabOption
+    {
+        Lista,
+        Crear
+    }
+
+    ReclamacionesTabOption reclamacionesTabOption = ReclamacionesTabOption.Lista;
+}
