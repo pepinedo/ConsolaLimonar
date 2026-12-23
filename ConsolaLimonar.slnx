@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Api/Api.csproj" />
+  <Project Path="Aplicacion/Aplicacion.csproj" Id="e73bc5f5-a06d-4684-aac9-1ab6ffc370bd" />
+  <Project Path="Data/Data.csproj" Id="9f8add3d-11df-41ae-a8f4-5fa43d8a9024" />
+</Solution>
