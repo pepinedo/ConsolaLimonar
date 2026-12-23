@@ -1,13 +1,18 @@
 ﻿@page "/profiles"
+@using Aplicacion.Components
 @using Data.Models
 @inject HttpClient _httpClient
 
 <PageTitle>Profiles</PageTitle>
 
+<h3>Usuarios:</h3>
+
 @foreach (var user in users)
 {
     <p>@user.Name</p>
 }
+
+<CreateUserForm />
 
 @code {
     List<User> users = new List<User>();

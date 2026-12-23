@@ -30,4 +30,16 @@ public class UserManager(DataContext _db)
         var users = await _db.Users.ToListAsync();
         return users;
     }
+
+    /// <summary>
+    /// Creates a user and persists it to the database.
+    /// </summary>
+    /// <param name="user">The user to create.</param>
+    /// <returns>A task that represents the asynchronous operation. The task result contains the created user.</returns>
+    public async Task<User> CreateUser(User user)
+    {
+        _db.Users.Add(user);
+        await _db.SaveChangesAsync();
+        return user;
+    }
 }

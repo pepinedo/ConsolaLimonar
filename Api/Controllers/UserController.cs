@@ -1,4 +1,5 @@
 ﻿using Api.Managers;
+using Data.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers;
@@ -46,5 +47,20 @@ public class UserController(UserManager _userManager) : ControllerBase
             return StatusCode(500, "An error occurred while retrieving users.");
         }
 
+    }
+
+    [HttpPost]
+    [Route("[action]")]
+    public async Task<IActionResult> CreateUser([FromBody] User user)
+    {
+        try
+        {
+            var createdUser = await _userManager.CreateUser(user);
+            return CreatedAtAction(nameof(GetUser), new { id = createdUser.Id }, createdUser);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
     }
 }

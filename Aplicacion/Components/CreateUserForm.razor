@@ -1,0 +1,23 @@
+﻿@using Data.Models
+@inject HttpClient _httpClient
+
+<h3>Crear un perfil</h3>
+
+<EditForm Model="NewUserData" OnSubmit="CreateUser">
+    <input type="text" @bind="NewUserData.Name" placeholder="Nombre" />
+
+    @* TODO: Implement color selection *@
+    <input type="text" @bind="NewUserData.Color" placeholder="Color" />
+
+    @* TODO: Implement loading animation in buttons *@
+    <button @onclick="CreateUser" type="submit">Crear</button>
+</EditForm>
+
+@code {
+    User NewUserData = new User();
+
+    async Task CreateUser()
+    {
+        await _httpClient.PostAsJsonAsync("api/user/createuser", NewUserData);
+    }
+}
