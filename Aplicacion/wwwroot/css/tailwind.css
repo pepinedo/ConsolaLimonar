@@ -15,10 +15,18 @@
     --tw-color-cyan-200: oklch(91.7% 0.08 205.041);
     --tw-color-cyan-500: oklch(71.5% 0.143 215.221);
     --tw-color-blue-500: oklch(62.3% 0.214 259.815);
+    --tw-color-blue-600: oklch(54.6% 0.245 262.881);
+    --tw-color-blue-700: oklch(48.8% 0.243 264.376);
+    --tw-color-gray-500: oklch(55.1% 0.027 264.364);
+    --tw-color-gray-700: oklch(37.3% 0.034 259.733);
     --tw-color-black: #000;
     --tw-color-white: #fff;
     --tw-spacing: 0.25rem;
+    --tw-text-sm: 0.875rem;
+    --tw-text-sm--line-height: calc(1.25 / 0.875);
+    --tw-font-weight-semibold: 600;
     --tw-font-weight-bold: 700;
+    --tw-radius-lg: 0.5rem;
     --tw-radius-xl: 0.75rem;
     --tw-default-font-family: var(--tw-font-sans);
     --tw-default-mono-font-family: var(--tw-font-mono);
@@ -188,6 +196,9 @@
   .tw\:w-full {
     width: 100%;
   }
+  .tw\:cursor-not-allowed {
+    cursor: not-allowed;
+  }
   .tw\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -206,6 +217,9 @@
   .tw\:items-center {
     align-items: center;
   }
+  .tw\:justify-between {
+    justify-content: space-between;
+  }
   .tw\:justify-center {
     justify-content: center;
   }
@@ -215,8 +229,17 @@
   .tw\:gap-2 {
     gap: calc(var(--tw-spacing) * 2);
   }
+  .tw\:gap-3 {
+    gap: calc(var(--tw-spacing) * 3);
+  }
+  .tw\:gap-4 {
+    gap: calc(var(--tw-spacing) * 4);
+  }
   .tw\:rounded {
     border-radius: 0.25rem;
+  }
+  .tw\:rounded-lg {
+    border-radius: var(--tw-radius-lg);
   }
   .tw\:rounded-xl {
     border-radius: var(--tw-radius-xl);
@@ -228,8 +251,14 @@
   .tw\:border-black {
     border-color: var(--tw-color-black);
   }
+  .tw\:bg-\[\#FEF8EC\] {
+    background-color: #FEF8EC;
+  }
   .tw\:bg-blue-500 {
     background-color: var(--tw-color-blue-500);
+  }
+  .tw\:bg-blue-600 {
+    background-color: var(--tw-color-blue-600);
   }
   .tw\:bg-cyan-50 {
     background-color: var(--tw-color-cyan-50);
@@ -261,15 +290,35 @@
   .tw\:px-2 {
     padding-inline: calc(var(--tw-spacing) * 2);
   }
+  .tw\:px-4 {
+    padding-inline: calc(var(--tw-spacing) * 4);
+  }
   .tw\:py-1 {
     padding-block: var(--tw-spacing);
+  }
+  .tw\:py-2 {
+    padding-block: calc(var(--tw-spacing) * 2);
   }
   .tw\:text-center {
     text-align: center;
   }
+  .tw\:text-sm {
+    font-size: var(--tw-text-sm);
+    line-height: var(--tw-leading, var(--tw-text-sm--line-height));
+  }
   .tw\:font-bold {
     --tw-font-weight: var(--tw-font-weight-bold);
     font-weight: var(--tw-font-weight-bold);
+  }
+  .tw\:font-semibold {
+    --tw-font-weight: var(--tw-font-weight-semibold);
+    font-weight: var(--tw-font-weight-semibold);
+  }
+  .tw\:text-gray-500 {
+    color: var(--tw-color-gray-500);
+  }
+  .tw\:text-gray-700 {
+    color: var(--tw-color-gray-700);
   }
   .tw\:text-red-500 {
     color: var(--tw-color-red-500);
@@ -277,10 +326,31 @@
   .tw\:text-white {
     color: var(--tw-color-white);
   }
+  .tw\:opacity-50 {
+    opacity: 50%;
+  }
+  .tw\:shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .tw\:shadow-md {
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   @media (hover: hover) {
+    .tw\:hover\:bg-blue-700:hover {
+      background-color: var(--tw-color-blue-700);
+    }
     .tw\:hover\:bg-cyan-200:hover {
       background-color: var(--tw-color-cyan-200);
     }
+  }
+  .tw\:focus\:outline-2:focus {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+  }
+  .tw\:focus\:outline-blue-600:focus {
+    outline-color: var(--tw-color-blue-600);
   }
 }
 @property --tw-border-style {
@@ -292,11 +362,96 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
       --tw-border-style: solid;
       --tw-font-weight: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
     }
   }
 }

@@ -1,9 +1,7 @@
 ﻿@using Data.Models
 @inject HttpClient _httpClient
 
-<h3>ListaDeReclamaciones</h3>
-
-<div class="flex-column gap-3">
+<div class="tw:flex tw:flex-col tw:gap-2 tw:p-2">
     @foreach (var reclamacion in reclamaciones)
     {
         <ReclamacionCard Reclamacion="@reclamacion" />
@@ -22,6 +20,7 @@
         }
         catch
         {
+            
         }
     }
 }

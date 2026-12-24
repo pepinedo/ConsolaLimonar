@@ -1,12 +1,15 @@
 ﻿@page "/reclamaciones"
 @using Aplicacion.Components
 
-<h3>Reclamaciones</h3>
-
-<div>
-    <button class="btn btn-primary" @onclick="@(() => reclamacionesTabOption = ReclamacionesTabOption.Lista)">Lista de Reclamaciones</button>
-    <button class="btn btn-secondary" @onclick="@(() => reclamacionesTabOption = ReclamacionesTabOption.Crear)">Crear Reclamación</button>
+<div class="tw:grid tw:grid-cols-2 tw:w-full tw:h-[50px]">
+    <div class="tw:flex tw:justify-center tw:items-center tw:text-center tw:w-full tw:bg-cyan-50 tw:bg-cyan-200 @(reclamacionesTabOption == ReclamacionesTabOption.Lista ? "tw:bg-cyan-500 tw:font-bold" : "")" @onclick="@(() => reclamacionesTabOption = ReclamacionesTabOption.Lista)">
+        Reclamaciones
+    </div>
+    <div class="tw:flex tw:justify-center tw:items-center tw:text-center tw:w-full tw:bg-cyan-50 tw:bg-cyan-200 @(reclamacionesTabOption == ReclamacionesTabOption.Crear ? "tw:bg-cyan-500 tw:font-bold" : "")" @onclick="@(() => reclamacionesTabOption = ReclamacionesTabOption.Crear)">
+        Nueva reclamación
+    </div>
 </div>
+
 @if(reclamacionesTabOption == ReclamacionesTabOption.Lista)
 {
     <ListaDeReclamaciones />

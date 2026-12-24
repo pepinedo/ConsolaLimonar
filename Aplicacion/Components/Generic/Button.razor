@@ -1,0 +1,15 @@
+﻿<button type="@Type"
+        class="tw:rounded-lg tw:bg-blue-600 tw:px-4 tw:py-2 tw:font-semibold tw:text-white tw:shadow tw:hover:bg-blue-700 tw:focus:outline-2 tw:focus:outline-blue-600 @(IsLoading ? "tw:opacity-50 tw:cursor-not-allowed" : "")">
+    @Text
+</button>
+
+@code {
+    [Parameter]
+    public string Text { get; set; } = "Button";
+
+    [Parameter]
+    public string Type { get; set; } = "submit";
+
+    [Parameter]
+    public bool IsLoading { get; set; } = false;
+}

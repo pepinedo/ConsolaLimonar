@@ -1,8 +1,12 @@
 ﻿@using Data.Models
 
-<div class="border p-2">
-    <h5>@Reclamacion.UserName</h5>
-    <p>@Reclamacion.Description</p>
+<div class="tw:flex tw:flex-col tw:gap-2 tw:bg-[#FEF8EC] tw:p-2 tw:rounded-xl tw:border-px tw:border-black">
+    <div class="tw:flex tw:justify-between tw\:items-center">
+        <h5 class="tw:font-bold">@Reclamacion.UserName</h5>
+        <span class="tw:text-sm tw:text-gray-500">@Reclamacion.Date</span>
+    </div>
+    <span class="tw:text-sm tw:text-gray-500">------</span>
+    <p class="tw:text-gray-700">@Reclamacion.Description</p>
 </div>
 
 @code {
