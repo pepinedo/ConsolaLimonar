@@ -1,0 +1,13 @@
+﻿@using Data.Models
+
+<div class="border p-2">
+    <h5>@Reclamacion.UserName</h5>
+    <p>@Reclamacion.Description</p>
+</div>
+
+@code {
+
+    // TODO: Meter tailwind
+    [Parameter]
+    public Reclamation Reclamacion { get; set; }
+}

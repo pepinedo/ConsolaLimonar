@@ -3,11 +3,12 @@
 
 <h3>ListaDeReclamaciones</h3>
 
-@foreach (var reclamacion in reclamaciones)
-{
-    <h5>@reclamacion.UserName</h5>
-    <p>@reclamacion.Description</p>
-}
+<div class="flex-column gap-3">
+    @foreach (var reclamacion in reclamaciones)
+    {
+        <ReclamacionCard Reclamacion="@reclamacion" />
+    }
+</div>
 
 @code {
     List<Reclamation> reclamaciones = new List<Reclamation>();
