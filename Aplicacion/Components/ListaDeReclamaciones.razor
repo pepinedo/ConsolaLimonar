@@ -19,8 +19,8 @@
             var reclamacionResults = await _httpClient.GetFromJsonAsync<Reclamation[]>("api/reclamation/getallreclamations");
             reclamaciones = reclamacionResults?.ToList() ?? new List<Reclamation>();
         }
-        catch (Exception ex)
-        {                
+        catch
+        {
         }
     }
 }
