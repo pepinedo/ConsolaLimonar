@@ -1,0 +1,64 @@
+﻿@using System.ComponentModel.DataAnnotations
+@using Data.Models
+@inject HttpClient _httpClient
+
+<h3>Crear un perfil</h3>
+
+<EditForm Model="NewUserData" OnValidSubmit="CreateUser" class="tw:flex tw:flex-col tw:gap-2">
+    <div class="tw:flex tw:flex-col tw:gap-2">
+        <label for="name">Nombre</label>
+        <input id="name" type="text" @bind="NewUserData.Name" placeholder="Nombre" />
+    </div>
+
+    @* TODO: Implement color selection *@
+    <div class="tw:flex tw:flex-col tw:gap-2">
+        <label for="color">Color</label>
+        <input id="color" type="color" @bind="NewUserData.Color" />
+    </div>
+
+    @* TODO: Implement loading animation in buttons *@
+    <button type="submit" class="tw:text-center tw:p-2 tw:rounded-xl tw:border-black">Crear</button>
+
+    @if (!string.IsNullOrEmpty(ErrorMessage))
+    {
+        <div class="tw:text-red-500">@ErrorMessage</div>
+    }
+</EditForm>
+
+@code {
+    NewUser NewUserData = new NewUser();
+    string ErrorMessage = string.Empty;
+
+    async Task CreateUser()
+    {
+        if (string.IsNullOrWhiteSpace(NewUserData.Name))
+        {
+            ErrorMessage = "ILLO ESE NOMBRE NO";
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(NewUserData.Color))
+        {
+            ErrorMessage = "ILLO ESE COLOR NO";
+            return;
+        }
+
+        User newUser = new User
+        {
+            Name = NewUserData.Name,
+            Color = NewUserData.Color
+        };
+
+        await _httpClient.PostAsJsonAsync("api/user/createuser", newUser);
+    }
+
+    class NewUser
+    {
+        [Required]
+        [StringLength(50, MinimumLength = 3)]
+        public string Name { get; set; } = string.Empty;
+
+        [Required]
+        public string Color { get; set; } = "#000000";
+    }
+}

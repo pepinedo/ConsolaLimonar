@@ -1,0 +1,11 @@
+﻿@using Data.Models
+
+<div class="tw:flex tw:flex-row tw:rounded-xl tw:border-[2px] tw:border-black tw:w-full tw:p-2"
+    style="background-color: @User.Color;">
+    <span class="tw:font-bold">@User.Name</span>
+</div>
+
+@code {
+    [Parameter]
+    public User User { get; set; }
+}

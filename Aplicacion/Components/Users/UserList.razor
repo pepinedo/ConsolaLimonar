@@ -1,0 +1,19 @@
+﻿@using Data.Models
+@inject HttpClient _httpClient
+
+<div class="tw:flex tw:flex-col tw:p-2 tw:gap-1">
+    @foreach (var user in users)
+    {
+        <UserCard User="@user" />
+    }
+</div>
+
+@code {
+    List<User> users = new List<User>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var userResults = await _httpClient.GetFromJsonAsync<User[]>("api/user/getallusers");
+        users = userResults?.ToList() ?? new List<User>();
+    }
+}
