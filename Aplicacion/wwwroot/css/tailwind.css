@@ -10,10 +10,13 @@
       "Courier New", monospace;
     --tw-color-red-500: oklch(63.7% 0.237 25.331);
     --tw-color-orange-200: oklch(90.1% 0.076 70.697);
+    --tw-color-green-500: oklch(72.3% 0.219 149.579);
     --tw-color-cyan-50: oklch(98.4% 0.019 200.873);
     --tw-color-cyan-200: oklch(91.7% 0.08 205.041);
     --tw-color-cyan-500: oklch(71.5% 0.143 215.221);
+    --tw-color-blue-500: oklch(62.3% 0.214 259.815);
     --tw-color-black: #000;
+    --tw-color-white: #fff;
     --tw-spacing: 0.25rem;
     --tw-font-weight-bold: 700;
     --tw-radius-xl: 0.75rem;
@@ -191,6 +194,9 @@
   .tw\:grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .tw\:grid-cols-\[150px_auto\] {
+    grid-template-columns: 150px auto;
+  }
   .tw\:flex-col {
     flex-direction: column;
   }
@@ -209,6 +215,9 @@
   .tw\:gap-2 {
     gap: calc(var(--tw-spacing) * 2);
   }
+  .tw\:rounded {
+    border-radius: 0.25rem;
+  }
   .tw\:rounded-xl {
     border-radius: var(--tw-radius-xl);
   }
@@ -219,6 +228,9 @@
   .tw\:border-black {
     border-color: var(--tw-color-black);
   }
+  .tw\:bg-blue-500 {
+    background-color: var(--tw-color-blue-500);
+  }
   .tw\:bg-cyan-50 {
     background-color: var(--tw-color-cyan-50);
   }
@@ -228,14 +240,29 @@
   .tw\:bg-cyan-500 {
     background-color: var(--tw-color-cyan-500);
   }
+  .tw\:bg-green-500 {
+    background-color: var(--tw-color-green-500);
+  }
   .tw\:bg-orange-200 {
     background-color: var(--tw-color-orange-200);
+  }
+  .tw\:bg-red-500 {
+    background-color: var(--tw-color-red-500);
+  }
+  .tw\:bg-white {
+    background-color: var(--tw-color-white);
   }
   .tw\:p-1 {
     padding: var(--tw-spacing);
   }
   .tw\:p-2 {
     padding: calc(var(--tw-spacing) * 2);
+  }
+  .tw\:px-2 {
+    padding-inline: calc(var(--tw-spacing) * 2);
+  }
+  .tw\:py-1 {
+    padding-block: var(--tw-spacing);
   }
   .tw\:text-center {
     text-align: center;
@@ -246,6 +273,9 @@
   }
   .tw\:text-red-500 {
     color: var(--tw-color-red-500);
+  }
+  .tw\:text-white {
+    color: var(--tw-color-white);
   }
   @media (hover: hover) {
     .tw\:hover\:bg-cyan-200:hover {

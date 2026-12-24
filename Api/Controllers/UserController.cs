@@ -63,4 +63,19 @@ public class UserController(UserManager _userManager) : ControllerBase
             return BadRequest(ex.Message);
         }
     }
+
+    [HttpPut]
+    [Route("[action]")]
+    public async Task<IActionResult> UpdateUser([FromBody] User user)
+    {
+        try
+        {
+            var updatedUser = await _userManager.UpdateUser(user);
+            return Ok(updatedUser);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
 }

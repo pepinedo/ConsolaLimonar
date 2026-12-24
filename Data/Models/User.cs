@@ -10,5 +10,7 @@ public class User
 
     public string Color { get; set; } = "#FFFFFF"; // Default color is white
 
+    public int BeerCount { get; set; } = 0;
+
     public ICollection<Achievement> Achievements { get; set; } = new List<Achievement>();
 }

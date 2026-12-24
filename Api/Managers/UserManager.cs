@@ -42,4 +42,24 @@ public class UserManager(DataContext dataContext)
         await dataContext.SaveChangesAsync();
         return user;
     }
+
+    /// <summary>
+    /// Updates an existing user's name, color, and beer count.
+    /// </summary>
+    /// <param name="user">The user containing the identifier and updated values.</param>
+    /// <returns>The updated user.</returns>
+    /// <exception cref="Exception">Thrown when no user exists with the specified identifier.</exception>
+    public async Task<User> UpdateUser(User user)
+    {
+        var existingUser = await dataContext.Users.FirstOrDefaultAsync(u => u.Id == user.Id);
+        if (existingUser == null)
+            throw new Exception("User not found");
+
+        existingUser.Name = user.Name;
+        existingUser.Color = user.Color;
+        existingUser.BeerCount = user.BeerCount;
+
+        await dataContext.SaveChangesAsync();
+        return existingUser;
+    }
 }
