@@ -6,7 +6,7 @@ namespace Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ReclamationController(ReclamationManager _reclamationManager) : ControllerBase
+public class ReclamationController(ReclamationManager reclamationManager) : ControllerBase
 {
     [HttpGet]
     [Route("[action]")]
@@ -14,7 +14,7 @@ public class ReclamationController(ReclamationManager _reclamationManager) : Con
     {
         try
         {
-            var reclamations = _reclamationManager.GetAllReclamations();
+            var reclamations = reclamationManager.GetAllReclamations();
             return Ok(reclamations);
         }
         catch
@@ -29,7 +29,7 @@ public class ReclamationController(ReclamationManager _reclamationManager) : Con
     {
         try
         {
-            var createdReclamation = _reclamationManager.CreateReclamation(reclamation);
+            var createdReclamation = reclamationManager.CreateReclamation(reclamation);
             return CreatedAtAction(nameof(GetAllReclamations), new { id = createdReclamation.ID }, createdReclamation);
         }
         catch

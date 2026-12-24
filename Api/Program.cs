@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<DataContext>();
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<ReclamationManager>();
+builder.Services.AddScoped<AchievementManager>();
 
 builder.Services.AddControllers();
 

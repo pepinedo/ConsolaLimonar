@@ -7,8 +7,8 @@ namespace Api.Managers;
 /// <summary>
 /// Provides operations for managing users.
 /// </summary>
-/// <param name="_db">The data context used to access user data.</param>
-public class UserManager(DataContext _db)
+/// <param name="dataContext">The data context used to access user data.</param>
+public class UserManager(DataContext dataContext)
 {
     /// <summary>
     /// Retrieves a user by its unique identifier.
@@ -17,7 +17,7 @@ public class UserManager(DataContext _db)
     /// <returns>A task that represents the asynchronous operation and contains the matching user.</returns>
     public async Task<User> GetUserById(int id)
     {
-        var user = await _db.Users.FirstAsync(u => u.Id == id);
+        var user = await dataContext.Users.FirstAsync(u => u.Id == id);
         return user;
     }
 
@@ -27,7 +27,7 @@ public class UserManager(DataContext _db)
     /// <returns>A task that represents the asynchronous operation. The task result contains all users.</returns>
     public async Task<List<User>> GetAllUsers()
     {
-        var users = await _db.Users.ToListAsync();
+        var users = await dataContext.Users.ToListAsync();
         return users;
     }
 
@@ -38,8 +38,8 @@ public class UserManager(DataContext _db)
     /// <returns>A task that represents the asynchronous operation. The task result contains the created user.</returns>
     public async Task<User> CreateUser(User user)
     {
-        _db.Users.Add(user);
-        await _db.SaveChangesAsync();
+        dataContext.Users.Add(user);
+        await dataContext.SaveChangesAsync();
         return user;
     }
 }

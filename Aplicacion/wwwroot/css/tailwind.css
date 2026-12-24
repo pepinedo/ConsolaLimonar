@@ -1,4 +1,5 @@
 /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
@@ -7,6 +8,7 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --tw-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --tw-color-orange-200: oklch(90.1% 0.076 70.697);
     --tw-color-cyan-50: oklch(98.4% 0.019 200.873);
     --tw-color-cyan-200: oklch(91.7% 0.08 205.041);
     --tw-color-black: #000;
@@ -169,6 +171,12 @@
   .tw\:flex {
     display: flex;
   }
+  .tw\:grid {
+    display: grid;
+  }
+  .tw\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .tw\:flex-col {
     flex-direction: column;
   }
@@ -181,14 +189,21 @@
   .tw\:rounded-xl {
     border-radius: var(--tw-radius-xl);
   }
-  .tw\:bg-black {
-    background-color: var(--tw-color-black);
+  .tw\:border-\[2px\] {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .tw\:border-\[black\] {
+    border-color: black;
+  }
+  .tw\:border-black {
+    border-color: var(--tw-color-black);
   }
   .tw\:bg-cyan-50 {
     background-color: var(--tw-color-cyan-50);
   }
-  .tw\:bg-white {
-    background-color: var(--tw-color-white);
+  .tw\:bg-orange-200 {
+    background-color: var(--tw-color-orange-200);
   }
   .tw\:p-1 {
     padding: var(--tw-spacing);
@@ -199,6 +214,18 @@
   @media (hover: hover) {
     .tw\:hover\:bg-cyan-200:hover {
       background-color: var(--tw-color-cyan-200);
+    }
+  }
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-border-style: solid;
     }
   }
 }

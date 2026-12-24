@@ -9,4 +9,6 @@ public class User
     public string Name { get; set; } = string.Empty;
 
     public string Color { get; set; } = "#FFFFFF"; // Default color is white
+
+    public ICollection<Achievement> Achievements { get; set; } = new List<Achievement>();
 }
