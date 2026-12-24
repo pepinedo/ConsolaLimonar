@@ -1,7 +1,50 @@
 ﻿@page "/"
+@implements IAsyncDisposable
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
+<h1>Home</h1>
 
-Welcome to your new app.
+<div>
+    <span>@Date.ToString("HH:mm:ss.fff")</span>
+</div>
+
+@code {
+    private DateTime Date = DateTime.Now;
+    private readonly CancellationTokenSource timerCancellation = new();
+    private Task? timerTask;
+
+    protected override void OnInitialized()
+    {
+        timerTask = UpdateDateAsync(timerCancellation.Token);
+    }
+
+    private async Task UpdateDateAsync(CancellationToken cancellationToken)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(10));
+
+        try
+        {
+            while (await timer.WaitForNextTickAsync(cancellationToken))
+            {
+                Date = DateTime.Now;
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        timerCancellation.Cancel();
+
+        if (timerTask is not null)
+        {
+            await timerTask;
+        }
+
+        timerCancellation.Dispose();
+    }
+}
