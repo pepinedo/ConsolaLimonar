@@ -191,14 +191,14 @@
   }
 }
 @layer utilities {
-  .tw\:inset-x-0 {
-    inset-inline: 0px;
-  }
-  .tw\:bottom-0 {
-    bottom: 0px;
-  }
   .tw\:mt-2 {
     margin-top: calc(var(--tw-spacing) * 2);
+  }
+  .tw\:mr-4 {
+    margin-right: calc(var(--tw-spacing) * 4);
+  }
+  .tw\:ml-4 {
+    margin-left: calc(var(--tw-spacing) * 4);
   }
   .tw\:flex {
     display: flex;
@@ -239,9 +239,6 @@
   .tw\:grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .tw\:grid-cols-\[150px_auto\] {
-    grid-template-columns: 150px auto;
-  }
   .tw\:grid-rows-\[40px_80px_auto\] {
     grid-template-rows: 40px 80px auto;
   }
@@ -272,26 +269,17 @@
   .tw\:gap-6 {
     gap: calc(var(--tw-spacing) * 6);
   }
-  .tw\:gap-\[20px\] {
-    gap: 20px;
-  }
   .tw\:gap-\[50px\] {
     gap: 50px;
   }
   .tw\:gap-\[80px\] {
     gap: 80px;
   }
-  .tw\:gap-\[100px\] {
-    gap: 100px;
-  }
   .tw\:self-end {
     align-self: flex-end;
   }
   .tw\:justify-self-center {
     justify-self: center;
-  }
-  .tw\:rounded {
-    border-radius: 0.25rem;
   }
   .tw\:rounded-3xl {
     border-radius: var(--tw-radius-3xl);
@@ -305,9 +293,12 @@
   .tw\:rounded-xl {
     border-radius: var(--tw-radius-xl);
   }
-  .tw\:border-\[2px\] {
+  .tw\:border {
     border-style: var(--tw-border-style);
-    border-width: 2px;
+    border-width: 1px;
+  }
+  .tw\:border-\[var\(--primary-colour\)\] {
+    border-color: var(--primary-colour);
   }
   .tw\:border-black {
     border-color: var(--tw-color-black);
@@ -324,11 +315,8 @@
   .tw\:bg-\[var\(--primary-colour\)\] {
     background-color: var(--primary-colour);
   }
-  .tw\:bg-black {
-    background-color: var(--tw-color-black);
-  }
-  .tw\:bg-blue-500 {
-    background-color: var(--tw-color-blue-500);
+  .tw\:bg-\[var\(--secondary-colour\)\] {
+    background-color: var(--secondary-colour);
   }
   .tw\:bg-blue-600 {
     background-color: var(--tw-color-blue-600);
@@ -342,26 +330,17 @@
   .tw\:bg-cyan-500 {
     background-color: var(--tw-color-cyan-500);
   }
-  .tw\:bg-green-500 {
-    background-color: var(--tw-color-green-500);
-  }
-  .tw\:bg-red-500 {
-    background-color: var(--tw-color-red-500);
-  }
-  .tw\:bg-white {
-    background-color: var(--tw-color-white);
-  }
-  .tw\:p-1 {
-    padding: var(--tw-spacing);
-  }
   .tw\:p-2 {
     padding: calc(var(--tw-spacing) * 2);
   }
   .tw\:p-3 {
     padding: calc(var(--tw-spacing) * 3);
   }
-  .tw\:px-2 {
-    padding-inline: calc(var(--tw-spacing) * 2);
+  .tw\:p-4 {
+    padding: calc(var(--tw-spacing) * 4);
+  }
+  .tw\:p-6 {
+    padding: calc(var(--tw-spacing) * 6);
   }
   .tw\:px-4 {
     padding-inline: calc(var(--tw-spacing) * 4);
@@ -369,17 +348,11 @@
   .tw\:px-8 {
     padding-inline: calc(var(--tw-spacing) * 8);
   }
-  .tw\:py-1 {
-    padding-block: var(--tw-spacing);
-  }
   .tw\:py-2 {
     padding-block: calc(var(--tw-spacing) * 2);
   }
   .tw\:py-4 {
     padding-block: calc(var(--tw-spacing) * 4);
-  }
-  .tw\:pt-6 {
-    padding-top: calc(var(--tw-spacing) * 6);
   }
   .tw\:pt-\[40px\] {
     padding-top: 40px;
@@ -389,14 +362,6 @@
   }
   .tw\:font-mono {
     font-family: var(--tw-font-mono);
-  }
-  .tw\:text-2xl {
-    font-size: var(--tw-text-2xl);
-    line-height: var(--tw-leading, var(--tw-text-2xl--line-height));
-  }
-  .tw\:text-4xl {
-    font-size: var(--tw-text-4xl);
-    line-height: var(--tw-leading, var(--tw-text-4xl--line-height));
   }
   .tw\:text-6xl {
     font-size: var(--tw-text-6xl);
@@ -418,14 +383,8 @@
     --tw-font-weight: var(--tw-font-weight-semibold);
     font-weight: var(--tw-font-weight-semibold);
   }
-  .tw\:text-\[red\] {
-    color: red;
-  }
   .tw\:text-\[var\(--primary-colour\)\] {
     color: var(--primary-colour);
-  }
-  .tw\:text-\[var\(--principal-colour\)\] {
-    color: var(--principal-colour);
   }
   .tw\:text-\[var\(--secondary-colour\)\] {
     color: var(--secondary-colour);
@@ -449,10 +408,6 @@
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
-  .tw\:shadow-2xl {
-    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
   .tw\:shadow-\[var\(--primary-colour\)\] {
     --tw-shadow: var(--primary-colour);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -463,14 +418,6 @@
   }
   .tw\:shadow-md {
     --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .tw\:shadow-sm {
-    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .tw\:shadow-xl {
-    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .tw\:inset-shadow-sm {
@@ -490,9 +437,6 @@
     .tw\:hover\:bg-blue-700:hover {
       background-color: var(--tw-color-blue-700);
     }
-    .tw\:hover\:bg-cyan-200:hover {
-      background-color: var(--tw-color-cyan-200);
-    }
   }
   .tw\:focus\:outline-2:focus {
     outline-style: var(--tw-outline-style);
@@ -503,9 +447,6 @@
   }
   .tw\:active\:scale-\[0\.95\]:active {
     scale: 0.95;
-  }
-  .tw\:active\:bg-cyan-200:active {
-    background-color: var(--tw-color-cyan-200);
   }
 }
 @property --tw-border-style {

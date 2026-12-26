@@ -1,36 +1,78 @@
 ﻿@using Data.Models
+@using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
 @inject HttpClient _httpClient
+@inject NavigationManager _navigationManager
 
-<div class="tw:grid tw:grid-cols-[150px_auto] tw:rounded-xl tw:border-[2px] tw:border-black tw:w-full tw:p-2 tw:gap-2" style="background-color: @User.Color;">
-    <span class="tw:font-bold">@User.Name</span>
-    <div class="tw:flex tw:justify-center tw:items-center tw:gap-1 tw:p-1 tw:border-black tw:border-px tw:rounded-xl tw:bg-white">
-        <span class="tw:font-bold">Cervezas: </span>
-        <button class="tw:bg-blue-500 tw:text-white tw:px-2 tw:py-1 tw:rounded" @onclick="IncrementBeerCount">+1</button>
-        <span class="tw:px-2 tw:font-bold">@User.BeerCount</span>
-        <button class="tw:bg-red-500 tw:text-white tw:px-2 tw:py-1 tw:rounded" @onclick="DecrementBeerCount">-1</button>
-        <button class="tw:bg-green-500 tw:text-white tw:px-2 tw:py-1 tw:rounded" @onclick="SaveBeers" >Guardar</button>
+<div class="tw:flex tw:justify-between tw:items-center tw:p-4 tw:gap-4
+            tw:bg-[var(--secondary-colour)] 
+            tw:text-[var(--primary-colour)]  
+            tw:rounded-full tw:border tw:border-[var(--primary-colour)]"
+    @onclick="()=>OnUserClick()">
+    <div class="tw:flex tw:gap-6 tw:px-4">
+        <FluentIcon Value="@(new Icons.Regular.Size48.ScanPerson())" Color="@Color.Custom" CustomColor="var(--primary-colour)" />
+        <h1>@User.Name</h1>
+    </div>
+
+    <div class="tw:px-4">
+        <FluentIcon Value="@_randomIcon" Color="@Color.Custom" CustomColor="var(--primary-colour)" />
     </div>
 </div>
 
 @code {
+    private Icon _randomIcon = default!;
+
+    protected override void OnInitialized()
+    {
+        Icon[] icons =
+        [
+            new Icons.Regular.Size48.PersonEdit(),
+            new Icons.Regular.Size48.ScanPerson(),
+            new Icons.Regular.Size48.Accessibility(),
+            new Icons.Regular.Size48.AccessibilityCheckmark(),
+            new Icons.Regular.Size48.Agents(),
+            new Icons.Regular.Size48.AnimalPawPrint(),
+            new Icons.Regular.Size48.Airplane(),
+            new Icons.Regular.Size48.Beach(),
+            new Icons.Regular.Size48.Bot(),
+            new Icons.Regular.Size48.Sparkle(),
+            new Icons.Regular.Size48.Backpack(),
+            new Icons.Regular.Size48.BrainCircuit(),
+            new Icons.Regular.Size48.ChatMultiplePerson(),
+            new Icons.Regular.Size48.Cookies(),
+            new Icons.Regular.Size48.Dentist(),
+            new Icons.Regular.Size48.DesignIdeas(),
+            new Icons.Regular.Size48.EmojiHand(),
+            new Icons.Regular.Size48.EyeLines(),
+            new Icons.Regular.Size48.Games(),
+            new Icons.Regular.Size48.Glasses(),
+        ];
+
+        _randomIcon = icons[Random.Shared.Next(icons.Length)];
+    }
+
     [Parameter]
     public User User { get; set; } = new User();
 
-    void IncrementBeerCount()
+    void OnUserClick()
     {
-        User.BeerCount++;
+        _navigationManager.NavigateTo($"/profile/{User.Id}");
     }
 
-    void DecrementBeerCount()
-    {
-        if (User.BeerCount > 0)
-        {
-            User.BeerCount--;
-        }
-    }
+    // void IncrementBeerCount()
+    // {
+    //     User.BeerCount++;
+    // }
 
-    async Task SaveBeers()
-    {
-        await _httpClient.PutAsJsonAsync($"api/user/updateUser", User);
-    }
+    // void DecrementBeerCount()
+    // {
+    //     if (User.BeerCount > 0)
+    //     {
+    //         User.BeerCount--;
+    //     }
+    // }
+
+    // async Task SaveBeers()
+    // {
+    //     await _httpClient.PutAsJsonAsync($"api/user/updateUser", User);
+    // }
 }

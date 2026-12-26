@@ -56,7 +56,6 @@ public class UserManager(DataContext dataContext)
             throw new Exception("User not found");
 
         existingUser.Name = user.Name;
-        existingUser.Color = user.Color;
         existingUser.BeerCount = user.BeerCount;
 
         await dataContext.SaveChangesAsync();

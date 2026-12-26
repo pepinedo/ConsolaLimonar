@@ -5,36 +5,37 @@
 
 <PageTitle>Profiles</PageTitle>
 
-<div class="tw:grid tw:grid-cols-2 tw:w-full tw:h-[50px]">
-    <div class="tw:flex tw:justify-center tw:items-center tw:text-center tw:w-full tw:bg-cyan-50 tw:bg-cyan-200 @(pageState == PageState.ListUsers ? "tw:bg-cyan-500 tw:font-bold" : "")" @onclick="()=>ChangeTab(PageState.ListUsers)" >
-        Lista de usuarios
-    </div>
-    <div class="tw:flex tw:justify-center tw:items-center tw:text-center tw:w-full tw:bg-cyan-50 tw:bg-cyan-200 @(pageState == PageState.CreateUser ? "tw:bg-cyan-500 tw:font-bold" : "")" @onclick="() => ChangeTab(PageState.CreateUser)">
-        Crear usuario
-    </div>
+<div class="tw:p-6 tw:flex tw:flex-col tw:gap-6">
+    @foreach (var user in users)
+    {
+        <UserCard User="user" />
+    }
 </div>
 
-@if (pageState == PageState.ListUsers)
-{
-    <UserList />
-}
-
-@if (pageState == PageState.CreateUser)
-{
-    <CreateUserForm />
-}
-
 @code {
-    enum PageState
+    List<User> users = new List<User>();
+
+    protected override async Task OnInitializedAsync()
     {
-        ListUsers,
-        CreateUser
+        var userResults = await _httpClient.GetFromJsonAsync<User[]>("api/user/getallusers");
+        users = userResults?.ToList() ?? new List<User>();
     }
 
-    PageState pageState = PageState.ListUsers;
+    // void IncrementBeerCount()
+    // {
+    //     User.BeerCount++;
+    // }
 
-    void ChangeTab(PageState state)
-    {
-        pageState = state;
-    }
+    // void DecrementBeerCount()
+    // {
+    //     if (User.BeerCount > 0)
+    //     {
+    //         User.BeerCount--;
+    //     }
+    // }
+
+    // async Task SaveBeers()
+    // {
+    //     await _httpClient.PutAsJsonAsync($"api/user/updateUser", User);
+    // }
 }

@@ -1,6 +1,21 @@
-﻿
+﻿@page "/profile/{userId:int}"
+@using Data.Models
+@inject HttpClient _httpClient
+
+<div class="tw:p-6">
+    <h1>@user.Name</h1>
+    <p>Cervezas: @user.BeerCount</p>
+</div>
 
 @code {
     [Parameter]
     public int userId { get; set; }
+
+    User user = new User();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var userResult = await _httpClient.GetFromJsonAsync<User>($"api/user/getuser/{userId}");
+        user = userResult ?? new User();
+    }
 }

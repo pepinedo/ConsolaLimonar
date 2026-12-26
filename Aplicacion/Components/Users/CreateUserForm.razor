@@ -45,8 +45,7 @@
 
         User newUser = new User
         {
-            Name = NewUserData.Name,
-            Color = NewUserData.Color
+            Name = NewUserData.Name
         };
 
         await _httpClient.PostAsJsonAsync("api/user/createuser", newUser);
