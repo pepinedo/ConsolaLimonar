@@ -1,13 +1,23 @@
 ﻿@page "/"
+@using Aplicacion.Components
 @implements IAsyncDisposable
 
 <PageTitle>Home</PageTitle>
 
-<h1>Home</h1>
-
-<div>
-    <span>@Date.ToString("HH:mm:ss.fff")</span>
+<div class="tw:flex tw:flex-col tw:items-center tw:justify-center tw:pt-[40px] tw:gap-[50px]">
+    <h1 class="tw:text-6xl tw:text-[var(--primary-colour)] tw:font-bold ">Consola Limonar</h1>
+    <div class="tw:grid tw:gap-2">
+        <HoraDigital />
+@*         <div>
+            Tiempo
+        </div> *@
+    </div>
+    <HomeListaDeAplicaciones />
 </div>
+
+@* <div>
+    <span>@Date.ToString("HH:mm:ss.fff")</span>
+</div> *@
 
 @code {
     private DateTime Date = DateTime.Now;

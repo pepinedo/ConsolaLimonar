@@ -1,0 +1,44 @@
+﻿<div class="tw:bg-[var(--primary-colour)] tw:rounded-full tw:px-8 tw:py-4">
+    <span class="tw:font-mono tw:text-[var(--secondary-colour)] tw:font-bold tw:text-6xl">@Date.ToString("HH:mm")</span>
+</div>
+
+@code {
+    private DateTime Date = DateTime.Now;
+    private readonly CancellationTokenSource timerCancellation = new();
+    private Task? timerTask;
+
+    protected override void OnInitialized()
+    {
+        timerTask = UpdateDateAsync(timerCancellation.Token);
+    }
+
+    private async Task UpdateDateAsync(CancellationToken cancellationToken)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(100));
+
+        try
+        {
+            while (await timer.WaitForNextTickAsync(cancellationToken))
+            {
+                Date = DateTime.Now;
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        timerCancellation.Cancel();
+
+        if (timerTask is not null)
+        {
+            await timerTask;
+        }
+
+        timerCancellation.Dispose();
+    }
+}

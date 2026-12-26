@@ -2,36 +2,46 @@
 @using Data.Models
 @inject HttpClient _httpClient
 
-<div class="tw:p-2 tw:bg-[#FEF8EC] tw:rounded-xl tw:border-px tw:border-black tw:shadow-md">
-    <EditForm Model="@newReclamationForm" OnValidSubmit="@HandleValidSubmit" class="tw:flex tw:flex-col tw:gap-4">
+<div class="tw:bg-[blue] tw:rounded-xl tw:border-px tw:border-black tw:shadow-md tw:mt-2 tw:p-2">
+    <EditForm class="tw:flex tw:flex-col tw:gap-4"
+              Model="@newReclamationForm" OnValidSubmit="@HandleValidSubmit" FormName="newReclamationForm">
         <DataAnnotationsValidator />
         <ValidationSummary />
         <div class="tw:flex tw:flex-col tw:gap-2">
-            <label for="userName">Nombre de usuario:</label>
-            <input id="userName" class="tw:bg-white" @bind="newReclamationForm.UserName" />
+            <label>
+                Nombre de usuario
+                <InputText @bind-Value="newReclamationForm.UserName" />
+            </label>
         </div>
         <div class="tw:flex tw:flex-col tw:gap-2">
-            <label for="description">Descripción:</label>
-            <input id="description" class="tw:bg-white" @bind="newReclamationForm.Description" />
+            <label>
+                Descripción:
+                <InputTextArea @bind-Value="newReclamationForm.Description" />
+            </label>
         </div>
-        <Button Text="Crear Reclamación" Type="submit" />
+        <Button Text="Crear Reclamación" Type="submit" IsLoading="@Loading" />
     </EditForm>
 </div>
 
 @code {
     private Reclamation newReclamationForm = new Reclamation();
 
+    public bool Loading { get; set; } = false;
+
     private async Task HandleValidSubmit()
     {
-        var response = await _httpClient.PostAsJsonAsync("api/reclamation/createreclamation", newReclamationForm);
-        if (response.IsSuccessStatusCode)
+        Loading = true;
+        try
         {
-            // TODO: mensaje de exito o redirigir a otra página
+            var response = await _httpClient.PostAsJsonAsync("api/reclamation/createreclamation", newReclamationForm);
+        }
+        catch
+        {
             newReclamationForm = new Reclamation();
         }
-        else
+        finally
         {
-            // TODO: Manejar el error, por ejemplo, mostrar un mensaje de error
+            Loading = false;
         }
     }
 }

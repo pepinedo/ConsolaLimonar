@@ -1,0 +1,17 @@
+﻿@using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
+
+<nav class="tw:grid tw:grid-cols-3 tw:gap-[80px] tw:p-2">
+    <NavLink class="tw:rounded-full tw:bg-[var(--primary-colour)] tw:h-[var(--circle-height)] tw:w-[var(--circle-width)] tw:flex tw:justify-center tw:items-center" href="profiles">
+        <FluentIcon Value="@(new Icons.Regular.Size48.Person())" Color="@Color.Custom" CustomColor="var(--background-colour)" />
+    </NavLink>
+    <div class="tw:rounded-full tw:bg-[var(--primary-colour)] tw:h-[var(--circle-height)] tw:w-[var(--circle-width)] tw:flex tw:justify-center tw:items-center">
+        <FluentIcon Value="@(new Icons.Regular.Size48.Home())" Color="@Color.Custom" CustomColor="var(--background-colour)" />
+    </div>
+    <div class="tw:rounded-full tw:bg-[var(--primary-colour)] tw:h-[var(--circle-height)] tw:w-[var(--circle-width)]">
+        
+    </div>
+</nav>
+
+@code {
+
+}
