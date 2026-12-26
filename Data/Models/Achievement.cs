@@ -1,4 +1,6 @@
-﻿namespace Data.Models;
+﻿using System.Diagnostics.Contracts;
+
+namespace Data.Models;
 
 public class Achievement
 {
@@ -7,6 +9,12 @@ public class Achievement
     public string Title { get; set; } = string.Empty;
 
     public string Description { get; set; } = string.Empty;
+
+    public bool IsSecret { get; set; } = false;
+
+    public bool IsUnique { get; set; } = false;
+
+    public int? Range { get; set; }
 
     public string Icon { get; set; } = string.Empty;
 
