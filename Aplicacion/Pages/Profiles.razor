@@ -1,6 +1,7 @@
 ﻿@page "/profiles"
 @using Aplicacion.Components.Users
 @using Data.Models
+@using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
 @inject HttpClient _httpClient
 
 <PageTitle>Profiles</PageTitle>
@@ -11,6 +12,8 @@
         <UserCard User="user" />
     }
 </div>
+
+<CreateUserButton />
 
 @code {
     List<User> users = new List<User>();
