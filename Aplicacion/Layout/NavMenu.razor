@@ -1,7 +1,9 @@
 ﻿@using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
 
 <nav class="tw:flex tw:justify-center tw:items-end tw:h-[100%]">
-    <NavLink class="tw:rounded-full tw:bg-[var(--primary-colour)] tw:h-[100px] tw:w-[100px] tw:flex tw:justify-center tw:items-center" Match="NavLinkMatch.All" href="/">
+    <NavLink class="tw:rounded-full tw:bg-[var(--primary-colour)] tw:h-[100px] tw:w-[100px] tw:flex tw:justify-center tw:items-center
+        tw:transition-transform tw:duration-150 tw:active:scale-[0.95] tw:shadow-lg tw:shadow-[var(--primary-colour)]" 
+        Match="NavLinkMatch.All" href="/">
         <FluentIcon Value="@(new Icons.Regular.Size32.Home())" Color="@Color.Custom" CustomColor="var(--background-colour)" />
     </NavLink>
 </nav>

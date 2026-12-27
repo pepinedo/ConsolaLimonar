@@ -1,31 +1,26 @@
 ﻿@page "/createuser"
 @using System.ComponentModel.DataAnnotations
+@using System.Diagnostics
 @using Aplicacion.Components.Users
 @using Data.Models
 @using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
-@inject JSRuntime _jsRuntime
-
 
 <div class="tw:place-self-center tw:flex tw:flex-col tw:gap-4 tw:bg-[var(--secondary-colour)] tw:w-[70%] tw:mt-[10%] tw:rounded-3xl">
     <EditForm Model="user" OnValidSubmit="HandleSubmit" FormName="CreateUserForm">
-        <DataAnnotationsValidator />
-        <ValidationSummary />
-
         <div class="tw:flex tw:flex-col tw:p-6">
             <h1 class="tw:text-center">Creación de perfíl</h1>
 
             <label for="name">Nombre:</label>
             <InputText id="name" @bind-Value="user.Name" class="tw:border tw:border-gray-300 tw:rounded tw:px-2 tw:py-1" />
-            <ValidationMessage For="@(() => user.Name)" />
+            <ValidationMessage For="@(() => user.Name)" /> @* Curratelo un poco mas</ValidationMessage> *@
 
             <label for="description">Descripción:</label>
             <InputText id="description" @bind-Value="user.Description" class="tw:border tw:border-gray-300 tw:rounded tw:px-2 tw:py-1" />
             <ValidationMessage For="@(() => user.Description)" />
 
             <h1>foto</h1>
-            <ValidationMessage For="@(() => user.ProfileImageUrl)" />
 
-            <button type="submit" class="tw:mt-4 tw:bg-[var(--background-colour)] tw:text-white tw:px-4 tw:py-2 tw:rounded-full">Create User</button>
+            <button type="submit" class="tw:mt-4 tw:bg-[var(--background-colour)] tw:text-[var(--primary-colour)] tw:px-4 tw:py-2 tw:rounded-full">Create User</button>
         </div>
     </EditForm>
 </div>
@@ -33,17 +28,21 @@
 <BackToProfilesButton />
 
 @code {
-    User user = new User();
+    createUserModel user = new createUserModel();
 
     class createUserModel
     {
         [Required]
         [StringLength(50, MinimumLength = 3, ErrorMessage = "El nombre así no")]
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
+
+        [Required]
+        [StringLength(500, MinimumLength = 5, ErrorMessage = "Curratela un poco mas")]
+        public string Description { get; set; } = string.Empty;
     }
 
     void HandleSubmit()
     {
-        
+        Debugger.Break();
     }
 }
