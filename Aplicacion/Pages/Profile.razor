@@ -1,11 +1,14 @@
 ﻿@page "/profile/{userId:int}"
+@using Aplicacion.Components.Users
 @using Data.Models
 @inject HttpClient _httpClient
 
-<div class="tw:p-6">
+<div class="tw:text-[--primary-colour]">
     <h1>@user.Name</h1>
     <p>Cervezas: @user.BeerCount</p>
 </div>
+
+<BackToProfilesButton />
 
 @code {
     [Parameter]

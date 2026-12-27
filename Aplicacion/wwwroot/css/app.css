@@ -9,6 +9,7 @@
 
 html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: var(--primary-colour);
 }
 
 h1:focus {
