@@ -1,12 +1,80 @@
 ﻿@using Data.Models
+@using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
 
-<div class="tw:grid tw:grid-rows-[40px_80px_auto] tw:w-full tw:h-[200px] tw:text-center tw:items-center tw:justify-center tw:bg-[#ba7979] tw:p-3 tw:gap-2 tw:rounded-3xl tw:inset-shadow-sm tw:shadow-md">
-    <h1 class="tw:text-lg tw:font-bold"> @Logro.Title</h1>
-    <img height="80" width="80" src="/img/favicon.png" class="tw:justify-self-center" />
-    <p class="tw:self-end">@Logro.Description</p>
+<div class="tw:grid tw:grid-rows-[60px_50px_auto] tw:justify-center tw:items-baseline
+                tw:h-[300px]
+                @(GetBackgroundColor(Logro.Range))
+                tw:p-3 tw:gap-6 
+                tw:rounded-3xl 
+                tw:inset-shadow-sm tw:shadow-md
+                tw:transition-transform tw:duration-150 tw:active:scale-95">
+        <div class="tw:flex tw:justify-center tw:items-center">
+            <p class="tw:font-bold tw:text-xl tw:text-center"> @Logro.Title</p>
+        </div>
+        <div class="tw:flex tw:justify-center">
+        @if (!Logro.IsSecret)
+        {
+            <FluentIcon Value="@AchievementIcon" Color="@Color.Default" />
+        }
+        else
+        {
+            <FluentIcon Value="@(new Icons.Regular.Size48.CircleHint())" Color="@Color.Default" />
+        }
+        </div>
+        <div class="tw:w-full">
+            <h2 class="tw:text-base tw:text-start">Descripción:</h2>
+            <p class="tw:text-xs tw:text-start">@(!Logro.IsSecret ? Logro.Description : "? ? ?")</p>
+        </div>
+    </div>
+
+<div class="tw:bg-[#C26157] tw:bg-[#A1A1A1] tw:bg-[#DEC018] tw:bg-[#AD18DE] tw:bg-[#58945d]"
+    style="display: none;">
 </div>
+
 
 @code {
     [Parameter]
-    public Achievement Logro { get; set; } = new Achievement();
+    public Achievement Logro { get; set; } = new();
+
+    private Icon AchievementIcon => Logro.Icon switch
+    {
+        "Teaching" => new Icons.Regular.Size48.Teaching(),
+        "ScanCamera" => new Icons.Regular.Size48.ScanCamera(),
+        "AnimalPawPrint" => new Icons.Regular.Size48.AnimalPawPrint(),
+        "Tent" => new Icons.Regular.Size48.Tent(),
+        "Trophy" or "Throphy" => new Icons.Regular.Size48.Trophy(),
+        "XboxController" => new Icons.Regular.Size48.XboxController(),
+        "Shield" => new Icons.Regular.Size48.Shield(),
+        "PeopleStar" => new Icons.Regular.Size48.PeopleStar(),
+        "WeatherSunnyLow" => new Icons.Regular.Size48.WeatherSunnyLow(),
+        "PersonTag" => new Icons.Regular.Size48.PersonTag(),
+        "AddStarburst" => new Icons.Regular.Size48.AddStarburst(),
+        _ => new Icons.Regular.Size48.Trophy()
+    };
+
+    string GetBackgroundColor(int? type)
+    {
+        var color = "#58945d";
+        if (type == null)
+            return $"tw:bg-[{color}]";
+
+        if (type == 1)
+        {
+            color = "#C26157";
+        }
+        else if (type == 2)
+        {
+            color = "#A1A1A1";
+        }
+        else if (type == 3)
+        {
+            color = "#DEC018";
+        }
+        else if (type == 4)
+        {
+            color = "#AD18DE";
+        }
+
+        return $"tw:bg-[{color}]";
+    }
 }

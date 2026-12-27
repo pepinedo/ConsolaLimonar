@@ -1,0 +1,31 @@
+﻿@page "/achievements"
+
+@using Aplicacion.Components.Achievements
+@using Data.Models
+@inject HttpClient HttpClient
+@inject ILogger<Achievements> Logger
+
+<div class="tw:grid tw:grid-cols-3 tw:p-6 tw:gap-6">
+    @foreach (var achievement in AchievementList)
+    {
+        <AchievementCard Logro="achievement" />
+    }
+</div>
+
+@code {
+    List<Achievement> AchievementList = new List<Achievement>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var result = await HttpClient.GetFromJsonAsync<List<Achievement>>("api/Achievement/GetAllAchievements");
+            AchievementList = result ?? new List<Achievement>();
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Error loading achievements.");
+            AchievementList = new List<Achievement>();
+        }
+    }
+}

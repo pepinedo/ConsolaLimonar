@@ -18,6 +18,7 @@
         {
             var result = await HttpClient.GetFromJsonAsync<List<Achievement>>("api/Achievement/GetAllAchievements");
             Achievements = result ?? new List<Achievement>();
+            Achievements = Achievements.OrderByDescending(a => a.Title).ToList();
         }
         catch (Exception ex)
         {
