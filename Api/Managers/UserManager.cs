@@ -40,7 +40,9 @@ public class UserManager(DataContext dataContext)
     {
         dataContext.Users.Add(user);
         await dataContext.SaveChangesAsync();
-        return user;
+
+        var createdUser = await dataContext.Users.FirstAsync(u => u.Id == user.Id);
+        return createdUser;
     }
 
     /// <summary>

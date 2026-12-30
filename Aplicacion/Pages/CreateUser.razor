@@ -1,26 +1,28 @@
 ﻿@page "/createuser"
 @using System.ComponentModel.DataAnnotations
-@using System.Diagnostics
+@using Aplicacion.Components.Generic
 @using Aplicacion.Components.Users
 @using Data.Models
-@using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
+@inject HttpClient _httpClient
+@inject NavigationManager _navigationManager
 
 <div class="tw:place-self-center tw:flex tw:flex-col tw:gap-4 tw:bg-[var(--secondary-colour)] tw:w-[70%] tw:mt-[10%] tw:rounded-3xl">
-    <EditForm Model="user" OnValidSubmit="HandleSubmit" FormName="CreateUserForm">
+    <EditForm Model="createUser" OnValidSubmit="HandleSubmit" FormName="CreateUserForm">
+        <DataAnnotationsValidator />
         <div class="tw:flex tw:flex-col tw:p-6 te:gap-4">
             <h1 class="tw:text-center">Creación de perfíl</h1>
 
             <label for="name">Nombre:</label>
-            <InputText id="name" @bind-Value="user.Name" class="tw:border tw:border-gray-300 tw:rounded tw:px-2 tw:py-1" />
-            <ValidationMessage For="@(() => user.Name)" />
+            <InputText id="name" @bind-Value="createUser.Name" class="tw:border tw:border-gray-300 tw:rounded tw:px-2 tw:py-1" />
+            <ValidationMessage For="@(() => createUser.Name)" />
 
             <label for="description">Descripción:</label>
-            <InputText id="description" @bind-Value="user.Description" class="tw:border tw:border-gray-300 tw:rounded tw:px-2 tw:py-1 tw:h-[30px]"  />
-            <ValidationMessage For="@(() => user.Description)" />
+            <InputText id="description" @bind-Value="createUser.Description" class="tw:border tw:border-gray-300 tw:rounded tw:px-2 tw:py-1 tw:h-[30px]"  />
+            <ValidationMessage For="@(() => createUser.Description)" />
 
             <h1>foto</h1>
 
-            <button type="submit" class="tw:mt-4 tw:bg-[var(--background-colour)] tw:text-[var(--primary-colour)] tw:px-4 tw:py-6 tw:rounded-full tw:text-xl tw:font-bold">Create User</button>
+            <Button Text="Crear perfíl" Type="submit" IsLoading="@Loading" />
         </div>
     </EditForm>
 </div>
@@ -28,9 +30,13 @@
 <BackToProfilesButton />
 
 @code {
-    createUserModel user = new createUserModel();
+    CreateUserModel createUser = new CreateUserModel();
 
-    class createUserModel
+    User user = new User();
+
+    public bool Loading { get; set; } = false;
+
+    class CreateUserModel
     {
         [Required]
         [StringLength(50, MinimumLength = 3, ErrorMessage = "El nombre así no")]
@@ -41,8 +47,32 @@
         public string Description { get; set; } = string.Empty;
     }
 
-    void HandleSubmit()
+    async Task HandleSubmit()
     {
-        Debugger.Break();
+        Loading = true;
+        try
+        {
+            var user = ToUserFromCreateUserModel(createUser);
+            var response = await _httpClient.PostAsJsonAsync("api/user/createuser", user);
+            var createdUser = response.Content.ReadFromJsonAsync<User>();
+            _navigationManager.NavigateTo($"/profile/{createdUser.Id}");
+        }
+        catch
+        {
+        }
+        finally
+        {
+            Loading = false;
+        }
+    }
+
+    User ToUserFromCreateUserModel(CreateUserModel createUser)
+    {
+        var user = new User();
+
+        user.Name = createUser.Name;
+        user.Description = createUser.Description;
+
+        return user;
     }
 }
