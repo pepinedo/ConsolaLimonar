@@ -23,22 +23,4 @@
         var userResults = await _httpClient.GetFromJsonAsync<User[]>("api/user/getallusers");
         users = userResults?.ToList() ?? new List<User>();
     }
-
-    // void IncrementBeerCount()
-    // {
-    //     User.BeerCount++;
-    // }
-
-    // void DecrementBeerCount()
-    // {
-    //     if (User.BeerCount > 0)
-    //     {
-    //         User.BeerCount--;
-    //     }
-    // }
-
-    // async Task SaveBeers()
-    // {
-    //     await _httpClient.PutAsJsonAsync($"api/user/updateUser", User);
-    // }
 }

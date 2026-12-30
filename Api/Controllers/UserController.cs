@@ -56,7 +56,7 @@ public class UserController(UserManager _userManager) : ControllerBase
         try
         {
             var createdUser = await _userManager.CreateUser(user);
-            return CreatedAtAction(nameof(GetUser), new { id = createdUser.Id }, createdUser);
+            return Ok(createdUser);
         }
         catch (Exception ex)
         {
