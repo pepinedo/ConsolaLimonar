@@ -221,11 +221,17 @@
   .tw\:grid {
     display: grid;
   }
+  .tw\:h-\[20px\] {
+    height: 20px;
+  }
   .tw\:h-\[30px\] {
     height: 30px;
   }
   .tw\:h-\[50px\] {
     height: 50px;
+  }
+  .tw\:h-\[60px\] {
+    height: 60px;
   }
   .tw\:h-\[100\%\] {
     height: 100%;
@@ -238,6 +244,15 @@
   }
   .tw\:h-\[var\(--circle-height\)\] {
     height: var(--circle-height);
+  }
+  .tw\:w-\[20px\] {
+    width: 20px;
+  }
+  .tw\:w-\[30px\] {
+    width: 30px;
+  }
+  .tw\:w-\[60px\] {
+    width: 60px;
   }
   .tw\:w-\[70\%\] {
     width: 70%;
@@ -275,11 +290,17 @@
   .tw\:items-end {
     align-items: flex-end;
   }
+  .tw\:items-start {
+    align-items: flex-start;
+  }
   .tw\:justify-between {
     justify-content: space-between;
   }
   .tw\:justify-center {
     justify-content: center;
+  }
+  .tw\:justify-start {
+    justify-content: flex-start;
   }
   .tw\:gap-1 {
     gap: var(--tw-spacing);
@@ -351,6 +372,12 @@
   .tw\:bg-\[blue\] {
     background-color: blue;
   }
+  .tw\:bg-\[green\] {
+    background-color: green;
+  }
+  .tw\:bg-\[red\] {
+    background-color: red;
+  }
   .tw\:bg-\[var\(--primary-colour\)\] {
     background-color: var(--primary-colour);
   }
@@ -410,6 +437,10 @@
   }
   .tw\:font-mono {
     font-family: var(--tw-font-mono);
+  }
+  .tw\:text-2xl {
+    font-size: var(--tw-text-2xl);
+    line-height: var(--tw-leading, var(--tw-text-2xl--line-height));
   }
   .tw\:text-6xl {
     font-size: var(--tw-text-6xl);

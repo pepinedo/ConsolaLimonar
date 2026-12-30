@@ -1,0 +1,34 @@
+﻿@using Data.Models
+@using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
+@inject HttpClient _httpClient
+
+<div class="tw:flex tw:justify-center tw:items-center tw:gap-4">
+    <div class="tw:flex tw:flex-col tw:justify-center tw:items-center">
+        <FluentIcon Value="@(new Icons.Filled.Size32.Beaker())" Color="@Color.Custom" CustomColor="black" />
+        <p class="tw:font-bold tw:text-2xl">nº @user.BeerCount</p>
+    </div>
+    <div class="tw:flex tw:flex-col tw:justify-center tw:items-center tw:gap-2">
+        <button class="tw:h-[30px] tw:w-[30px] tw:rounded-lg tw:bg-[green]" @onclick="IncrementBeerCount">+</button>
+        <button class="tw:h-[30px] tw:w-[30px] tw:rounded-lg tw:bg-[red]" @onclick="DecrementBeerCount">-</button>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public User user { get; set; } = new User();
+
+    async Task IncrementBeerCount()
+    {
+        user.BeerCount++;
+        await _httpClient.PutAsJsonAsync($"api/user/updateUser", user);
+    }
+
+    async Task DecrementBeerCount()
+    {
+        if (user.BeerCount > 0)
+        {
+            user.BeerCount--;
+            await _httpClient.PutAsJsonAsync($"api/user/updateUser", user);
+        }
+    }
+}

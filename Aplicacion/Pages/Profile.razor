@@ -5,7 +5,7 @@
 
 <div class="tw:flex tw:flex-col tw:justify-center tw:items-center 
             tw:text-[var(--primary-colour)] tw:rounded-xl tw:bg-[var(--secondary-colour)]
-            tw:gap-4 tw:p-4 tw:mt-[10%] tw:w-[70%] tw:rounded-3xl
+            tw:gap-4 tw:p-6 tw:mt-[10%] tw:w-[70%] tw:rounded-3xl
             tw:place-self-center">
     <div class="tw:flex tw:justify-between tw:items-center tw:p-4 tw:gap-4">
         <div class="tw:h-[100px] tw:w-[100px] tw:rounded-lg tw:bg-black">
@@ -13,11 +13,14 @@
         </div>
         <h1>@user.Name</h1>
     </div>
-    <div class="tw:flex tw:flex-col tw:gap-4 tw:text-start">
-        <h2>Descripcion:</h2>
-        <p>@user.Description</p>
+
+    <div class="tw:w-full tw:flex tw:justify-between tw:p-4">
+        <BeerCount user="@user" />
+
+        <div>
+            AAAAA
+        </div>
     </div>
-    <p>Cervezas: @user.BeerCount</p>
 </div>
 
 <BackToProfilesButton />

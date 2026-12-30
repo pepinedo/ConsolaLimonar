@@ -7,8 +7,8 @@ namespace Api.Managers;
 /// <summary>
 /// Provides operations for managing users.
 /// </summary>
-/// <param name="dataContext">The data context used to access user data.</param>
-public class UserManager(DataContext dataContext)
+/// <param name="_dataContext">The data context used to access user data.</param>
+public class UserManager(DataContext _dataContext)
 {
     /// <summary>
     /// Retrieves a user by its unique identifier.
@@ -17,7 +17,7 @@ public class UserManager(DataContext dataContext)
     /// <returns>A task that represents the asynchronous operation and contains the matching user.</returns>
     public async Task<User> GetUserById(int id)
     {
-        var user = await dataContext.Users.FirstAsync(u => u.Id == id);
+        var user = await _dataContext.Users.FirstAsync(u => u.Id == id);
         return user;
     }
 
@@ -27,7 +27,7 @@ public class UserManager(DataContext dataContext)
     /// <returns>A task that represents the asynchronous operation. The task result contains all users.</returns>
     public async Task<List<User>> GetAllUsers()
     {
-        var users = await dataContext.Users.ToListAsync();
+        var users = await _dataContext.Users.ToListAsync();
         return users;
     }
 
@@ -38,10 +38,10 @@ public class UserManager(DataContext dataContext)
     /// <returns>A task that represents the asynchronous operation. The task result contains the created user.</returns>
     public async Task<User> CreateUser(User user)
     {
-        dataContext.Users.Add(user);
-        await dataContext.SaveChangesAsync();
+        _dataContext.Users.Add(user);
+        await _dataContext.SaveChangesAsync();
 
-        var createdUser = await dataContext.Users.FirstAsync(u => u.Id == user.Id);
+        var createdUser = await _dataContext.Users.FirstAsync(u => u.Id == user.Id);
         return createdUser;
     }
 
@@ -53,14 +53,14 @@ public class UserManager(DataContext dataContext)
     /// <exception cref="Exception">Thrown when no user exists with the specified identifier.</exception>
     public async Task<User> UpdateUser(User user)
     {
-        var existingUser = await dataContext.Users.FirstOrDefaultAsync(u => u.Id == user.Id);
+        var existingUser = _dataContext.Users.FirstOrDefault(u => u.Id == user.Id);
         if (existingUser == null)
             throw new Exception("User not found");
 
         existingUser.Name = user.Name;
         existingUser.BeerCount = user.BeerCount;
 
-        await dataContext.SaveChangesAsync();
+        await _dataContext.SaveChangesAsync();
         return existingUser;
     }
 }
