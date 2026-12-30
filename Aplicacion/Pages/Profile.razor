@@ -3,22 +3,23 @@
 @using Data.Models
 @inject HttpClient _httpClient
 
-<div class="tw:flex tw:flex-col tw:justify-center tw:items-center 
-            tw:text-[var(--primary-colour)] tw:rounded-xl tw:bg-[var(--secondary-colour)]
-            tw:gap-4 tw:p-6 tw:mt-[10%] tw:w-[70%] tw:rounded-3xl
-            tw:place-self-center">
-    <div class="tw:flex tw:justify-between tw:items-center tw:p-4 tw:gap-4">
-        <div class="tw:h-[100px] tw:w-[100px] tw:rounded-lg tw:bg-black">
-            <span class="tw:place-self-center">AVATAR</span>
+<div class="tw:flex tw:justify-center tw:items-center">
+    <div class="tw:flex tw:flex-col tw:justify-center tw:items-center 
+                tw:text-[var(--primary-colour)] tw:rounded-xl tw:bg-[var(--secondary-colour)]
+                tw:gap-4 tw:p-6 tw:mt-[10%] tw:w-[70%] tw:rounded-3xl">
+        <div class="tw:flex tw:justify-between tw:items-center tw:p-4 tw:gap-4">
+            <div class="tw:h-[100px] tw:w-[100px] tw:rounded-lg tw:bg-black">
+                <span class="">AVATAR</span>
+            </div>
+            <h1>@user.Name</h1>
         </div>
-        <h1>@user.Name</h1>
-    </div>
 
-    <div class="tw:w-full tw:flex tw:justify-between tw:p-4">
-        <BeerCount user="@user" />
+        <div class="tw:w-full tw:flex tw:justify-between tw:p-4">
+            <BeerCount user="@user" />
 
-        <div>
-            AAAAA
+            <div>
+                AAAAA
+            </div>
         </div>
     </div>
 </div>

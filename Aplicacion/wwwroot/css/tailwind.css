@@ -12,8 +12,6 @@
     --tw-color-cyan-50: oklch(98.4% 0.019 200.873);
     --tw-color-cyan-200: oklch(91.7% 0.08 205.041);
     --tw-color-cyan-500: oklch(71.5% 0.143 215.221);
-    --tw-color-blue-600: oklch(54.6% 0.245 262.881);
-    --tw-color-blue-700: oklch(48.8% 0.243 264.376);
     --tw-color-gray-300: oklch(87.2% 0.01 258.338);
     --tw-color-gray-500: oklch(55.1% 0.027 264.364);
     --tw-color-gray-700: oklch(37.3% 0.034 259.733);
@@ -26,8 +24,6 @@
     --tw-text-sm--line-height: calc(1.25 / 0.875);
     --tw-text-base: 1rem;
     --tw-text-base--line-height: calc(1.5 / 1);
-    --tw-text-lg: 1.125rem;
-    --tw-text-lg--line-height: calc(1.75 / 1.125);
     --tw-text-xl: 1.25rem;
     --tw-text-xl--line-height: calc(1.75 / 1.25);
     --tw-text-2xl: 1.5rem;
@@ -221,17 +217,11 @@
   .tw\:grid {
     display: grid;
   }
-  .tw\:h-\[20px\] {
-    height: 20px;
-  }
   .tw\:h-\[30px\] {
     height: 30px;
   }
   .tw\:h-\[50px\] {
     height: 50px;
-  }
-  .tw\:h-\[60px\] {
-    height: 60px;
   }
   .tw\:h-\[100\%\] {
     height: 100%;
@@ -245,14 +235,8 @@
   .tw\:h-\[var\(--circle-height\)\] {
     height: var(--circle-height);
   }
-  .tw\:w-\[20px\] {
-    width: 20px;
-  }
   .tw\:w-\[30px\] {
     width: 30px;
-  }
-  .tw\:w-\[60px\] {
-    width: 60px;
   }
   .tw\:w-\[70\%\] {
     width: 70%;
@@ -290,17 +274,11 @@
   .tw\:items-end {
     align-items: flex-end;
   }
-  .tw\:items-start {
-    align-items: flex-start;
-  }
   .tw\:justify-between {
     justify-content: space-between;
   }
   .tw\:justify-center {
     justify-content: center;
-  }
-  .tw\:justify-start {
-    justify-content: flex-start;
   }
   .tw\:gap-1 {
     gap: var(--tw-spacing);
@@ -319,9 +297,6 @@
   }
   .tw\:gap-\[80px\] {
     gap: 80px;
-  }
-  .tw\:place-self-center {
-    place-self: center;
   }
   .tw\:rounded {
     border-radius: 0.25rem;
@@ -422,9 +397,6 @@
   }
   .tw\:py-4 {
     padding-block: calc(var(--tw-spacing) * 4);
-  }
-  .tw\:py-6 {
-    padding-block: calc(var(--tw-spacing) * 6);
   }
   .tw\:pt-\[40px\] {
     padding-top: 40px;
