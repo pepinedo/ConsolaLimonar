@@ -34,7 +34,8 @@ namespace Data.Migrations
                     { "Amanecer", "Ver el amanecer en la terraza del salón.", "WeatherSunnyLow", null, false },
                     { "Melómano", "Haber escuchado todos los discos de Carlos.", "WeatherSunnyLow", null, false },
                     { "Pintoresco", "Venir vestido de tal manera que podamos darte este logro. Si, es totalmente subjetivo.", "PersonTag", null, false },
-                    { "Logro encontrado", "Crear un logro.", "AddStarburst", null, false }
+                    { "Logro encontrado", "Crear un logro.", "AddStarburst", null, false },
+                    // { "Amante de lo analógico", "Elegir un vinilo y ponerlo, sin que nadie te lo diga.", "HandOpenHeart", null, false }
                 });
         }
 
