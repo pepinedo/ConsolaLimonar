@@ -9,18 +9,20 @@
 <div class="tw:place-self-center tw:flex tw:flex-col tw:gap-4 tw:bg-[var(--secondary-colour)] tw:w-[70%] tw:mt-[10%] tw:rounded-3xl">
     <EditForm Model="createUser" OnValidSubmit="HandleSubmit" FormName="CreateUserForm">
         <DataAnnotationsValidator />
-        <div class="tw:flex tw:flex-col tw:p-6 te:gap-4">
+        <div class="tw:flex tw:flex-col tw:p-6 tw:gap-4">
             <h1 class="tw:text-center">Creación de perfíl</h1>
 
-            <label for="name">Nombre:</label>
-            <InputText id="name" @bind-Value="createUser.Name" class="tw:border tw:border-gray-300 tw:rounded tw:px-2 tw:py-1" />
-            <ValidationMessage For="@(() => createUser.Name)" />
+            <div class="tw:flex tw:flex-col">
+                <label for="name">Nombre:</label>
+                <InputText id="name" @bind-Value="createUser.Name" class="tw:border tw:border-gray-300 tw:rounded tw:px-2 tw:py-1" />
+                <ValidationMessage For="@(() => createUser.Name)" />
+            </div>
 
-            <label for="description">Descripción:</label>
-            <InputText id="description" @bind-Value="createUser.Description" class="tw:border tw:border-gray-300 tw:rounded tw:px-2 tw:py-1 tw:h-[30px]"  />
-            <ValidationMessage For="@(() => createUser.Description)" />
-
-            <h1>foto</h1>
+            <div class="tw:flex tw:flex-col">
+                <label for="description">Descripción:</label>
+                <InputText id="description" @bind-Value="createUser.Description" class="tw:border tw:border-gray-300 tw:rounded tw:px-2 tw:py-1 tw:h-[30px]"  />
+                <ValidationMessage For="@(() => createUser.Description)" />
+            </div>
 
             <Button Text="Crear perfíl" Type="submit" IsLoading="@Loading" />
         </div>

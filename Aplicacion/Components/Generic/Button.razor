@@ -1,5 +1,10 @@
 ﻿<button type="@Type"
-        class="tw:rounded-lg tw:bg-blue-600 tw:px-4 tw:py-2 tw:font-semibold tw:text-white tw:shadow tw:hover:bg-blue-700 tw:focus:outline-2 tw:focus:outline-blue-600 @(IsLoading ? "tw:opacity-50 tw:cursor-not-allowed" : "")">
+        class="tw:rounded-lg 
+               tw:px-4 tw:py-4 
+               tw:font-semibold tw:text-white
+               @(IsLoading ? "tw:opacity-50 tw:cursor-not-allowed" : "")
+               tw:transition-transform tw:duration-150 tw:active:scale-98"
+        style="background-color: @BackgroundColor">
     @Text
 </button>
 
@@ -12,4 +17,7 @@
 
     [Parameter]
     public bool IsLoading { get; set; } = false;
+
+    [Parameter]
+    public string BackgroundColor { get; set; } = "var(--primary-colour)";
 }
