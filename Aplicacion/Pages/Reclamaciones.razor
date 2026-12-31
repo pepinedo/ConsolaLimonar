@@ -1,29 +1,30 @@
 ﻿@page "/reclamaciones"
-@using Aplicacion.Components
+@using Aplicacion.Components.Reclamaciones
+@using Data.Models
+@inject HttpClient _httpClient
 
-<div class="tw:grid tw:grid-cols-2 tw:w-full tw:h-[50px]">
-    <div class="tw:flex tw:justify-center tw:items-center tw:text-center tw:w-full tw:bg-cyan-50 tw:bg-cyan-200 @(reclamacionesTabOption == ReclamacionesTabOption.Lista ? "tw:bg-cyan-500 tw:font-bold" : "")" @onclick="@(() => reclamacionesTabOption = ReclamacionesTabOption.Lista)">
-        Reclamaciones
-    </div>
-    <div class="tw:flex tw:justify-center tw:items-center tw:text-center tw:w-full tw:bg-cyan-50 tw:bg-cyan-200 @(reclamacionesTabOption == ReclamacionesTabOption.Crear ? "tw:bg-cyan-500 tw:font-bold" : "")" @onclick="@(() => reclamacionesTabOption = ReclamacionesTabOption.Crear)">
-        Nueva reclamación
-    </div>
+<div class="tw:flex tw:flex-col tw:gap-2 tw:p-2">
+    @foreach (var reclamacion in reclamaciones)
+    {
+        <ReclamacionCard Reclamacion="@reclamacion" />
+    }
 </div>
-@if(reclamacionesTabOption == ReclamacionesTabOption.Lista)
-{
-    <ListaDeReclamaciones />
-}
-else if(reclamacionesTabOption == ReclamacionesTabOption.Crear)
-{
-    <CrearReclamacion />
-}
+
+<CreateReclamacionNavButton />
 
 @code {
-    enum ReclamacionesTabOption
-    {
-        Lista,
-        Crear
-    }
+    List<Reclamation> reclamaciones = new List<Reclamation>();
 
-    ReclamacionesTabOption reclamacionesTabOption = ReclamacionesTabOption.Lista;
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var reclamacionResults = await _httpClient.GetFromJsonAsync<Reclamation[]>("api/reclamation/getallreclamations");
+            reclamaciones = reclamacionResults?.OrderByDescending(r => r.Date).ToList() ?? new List<Reclamation>();
+        }
+        catch
+        {
+            
+        }
+    }
 }
