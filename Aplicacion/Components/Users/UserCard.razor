@@ -1,4 +1,4 @@
-﻿@using Data.Models
+﻿@using Data.DTOs
 @using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
 @inject HttpClient _httpClient
 @inject NavigationManager _navigationManager
@@ -51,7 +51,7 @@
     }
 
     [Parameter]
-    public User User { get; set; } = new User();
+    public UserDto User { get; set; } = new UserDto();
 
     void OnUserClick()
     {

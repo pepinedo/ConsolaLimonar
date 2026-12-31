@@ -1,5 +1,5 @@
 ﻿@using Data.DTOs
-@using Data.Models
+@using Data.DTOs
 @inject HttpClient _httpClient
 @inherits FluentDialogInstance
 
@@ -33,7 +33,7 @@
     [Parameter]
     public int AchievementID { get; set; }
 
-    List<User> userList = new List<User>();
+    List<UserDto> userList = new List<UserDto>();
     int selectedUserId;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -41,8 +41,8 @@
         if (!firstRender)
             return;
 
-        var userResults = await _httpClient.GetFromJsonAsync<User[]>("api/user/getallusers");
-        userList = userResults?.ToList() ?? new List<User>();
+        var userResults = await _httpClient.GetFromJsonAsync<UserDto[]>("api/user/getallusers");
+        userList = userResults?.ToList() ?? new List<UserDto>();
         StateHasChanged();
     }
 

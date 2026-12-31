@@ -1,4 +1,4 @@
-﻿@using Data.Models
+﻿@using Data.DTOs
 @using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
 @inject HttpClient _httpClient
 
@@ -15,7 +15,7 @@
 
 @code {
     [Parameter]
-    public User user { get; set; } = new User();
+    public UserDto user { get; set; } = new UserDto();
 
     async Task IncrementBeerCount()
     {

@@ -1,6 +1,6 @@
 ﻿@page "/profiles"
 @using Aplicacion.Components.Users
-@using Data.Models
+@using Data.DTOs
 @using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
 @inject HttpClient _httpClient
 
@@ -16,11 +16,11 @@
 <CreateUserNavButton />
 
 @code {
-    List<User> users = new List<User>();
+    List<UserDto> users = new List<UserDto>();
 
     protected override async Task OnInitializedAsync()
     {
-        var userResults = await _httpClient.GetFromJsonAsync<User[]>("api/user/getallusers");
-        users = userResults?.ToList() ?? new List<User>();
+        var userResults = await _httpClient.GetFromJsonAsync<UserDto[]>("api/user/getallusers");
+        users = userResults?.ToList() ?? new List<UserDto>();
     }
 }

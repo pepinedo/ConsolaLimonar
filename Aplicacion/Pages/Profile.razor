@@ -1,6 +1,6 @@
 ﻿@page "/profile/{userId:int}"
 @using Aplicacion.Components.Users
-@using Data.Models
+@using Data.DTOs
 @inject HttpClient _httpClient
 
 <div class="tw:flex tw:justify-center tw:items-center">
@@ -18,7 +18,7 @@
             <BeerCount user="@user" />
 
             <div>
-                AAAAA
+                Logros: @user.
             </div>
         </div>
     </div>
@@ -30,11 +30,11 @@
     [Parameter]
     public int userId { get; set; }
 
-    User user = new User();
+    UserDto user = new UserDto();
 
     protected override async Task OnInitializedAsync()
     {
-        var userResult = await _httpClient.GetFromJsonAsync<User>($"api/user/getuser/{userId}");
-        user = userResult ?? new User();
+        var userResult = await _httpClient.GetFromJsonAsync<UserDto>($"api/user/getuser/{userId}");
+        user = userResult ?? new UserDto();
     }
 }

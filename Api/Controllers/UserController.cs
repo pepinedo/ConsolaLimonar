@@ -1,5 +1,5 @@
 ﻿using Api.Managers;
-using Data.Models;
+using Data.DTOs;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers;
@@ -51,11 +51,11 @@ public class UserController(UserManager _userManager) : ControllerBase
 
     [HttpPost]
     [Route("[action]")]
-    public async Task<IActionResult> CreateUser([FromBody] User user)
+    public async Task<IActionResult> CreateUser([FromBody] UserDto userDto)
     {
         try
         {
-            var createdUser = await _userManager.CreateUser(user);
+            var createdUser = await _userManager.CreateUser(userDto);
             return Ok(createdUser);
         }
         catch (Exception ex)
@@ -66,11 +66,11 @@ public class UserController(UserManager _userManager) : ControllerBase
 
     [HttpPut]
     [Route("[action]")]
-    public async Task<IActionResult> UpdateUser([FromBody] User user)
+    public async Task<IActionResult> UpdateUser([FromBody] UserDto userDto)
     {
         try
         {
-            var updatedUser = await _userManager.UpdateUser(user);
+            var updatedUser = await _userManager.UpdateUser(userDto);
             return Ok(updatedUser);
         }
         catch (Exception ex)
