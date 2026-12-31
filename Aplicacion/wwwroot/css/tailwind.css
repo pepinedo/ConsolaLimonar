@@ -213,6 +213,12 @@
   .tw\:mt-\[10\%\] {
     margin-top: 10%;
   }
+  .tw\:mb-2 {
+    margin-bottom: calc(var(--tw-spacing) * 2);
+  }
+  .tw\:mb-4 {
+    margin-bottom: calc(var(--tw-spacing) * 4);
+  }
   .tw\:flex {
     display: flex;
   }
@@ -284,6 +290,9 @@
   }
   .tw\:justify-center {
     justify-content: center;
+  }
+  .tw\:justify-start {
+    justify-content: flex-start;
   }
   .tw\:gap-1 {
     gap: var(--tw-spacing);
@@ -456,6 +465,9 @@
   }
   .tw\:text-\[var\(--secondary-colour\)\] {
     color: var(--secondary-colour);
+  }
+  .tw\:text-black {
+    color: var(--tw-color-black);
   }
   .tw\:text-gray-500 {
     color: var(--tw-color-gray-500);

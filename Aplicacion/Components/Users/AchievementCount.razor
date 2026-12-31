@@ -1,0 +1,14 @@
+﻿@using Data.DTOs
+@using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
+
+<div class="tw:flex tw:justify-center tw:items-center tw:gap-4">
+    <div class="tw:flex tw:justify-center tw:items-center tw:gap-4">
+        <p class="tw:font-bold tw:text-2xl">nº @user.Achievements.Count</p>
+        <FluentIcon Value="@(new Icons.Filled.Size32.Trophy())" Color="@Color.Custom" CustomColor="black" />
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public UserDto user { get; set; } = new UserDto();
+}

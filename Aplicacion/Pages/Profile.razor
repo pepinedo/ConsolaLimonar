@@ -1,26 +1,32 @@
 ﻿@page "/profile/{userId:int}"
+@using Aplicacion.Components.Achievements
 @using Aplicacion.Components.Users
 @using Data.DTOs
 @inject HttpClient _httpClient
 
-<div class="tw:flex tw:justify-center tw:items-center">
+<div class="tw:flex tw:flex-col tw:justify-center tw:items-center tw:gap-6">
     <div class="tw:flex tw:flex-col tw:justify-center tw:items-center 
                 tw:text-[var(--primary-colour)] tw:rounded-xl tw:bg-[var(--secondary-colour)]
                 tw:gap-4 tw:p-6 tw:mt-[10%] tw:w-[70%] tw:rounded-3xl">
         <div class="tw:flex tw:justify-between tw:items-center tw:p-4 tw:gap-4">
             <div class="tw:h-[100px] tw:w-[100px] tw:rounded-lg tw:bg-black">
-                <span class="">AVATAR</span>
+                <span class="tw:text-center tw:text-white">AVATAR</span>
             </div>
             <h1>@user.Name</h1>
         </div>
 
         <div class="tw:w-full tw:flex tw:justify-between tw:p-4">
             <BeerCount user="@user" />
-
-            <div>
-                Logros: @user.Achievements.Count
-            </div>
+            <AchievementCount user="@user" />
         </div>
+    </div>
+
+    <div class="tw:w-[70%] tw:flex tw:flex-col tw:gap-4 tw:rounded-3xl tw:p-6 tw:mb-4">
+        <h1 class="tw:text-center tw:text-black tw:font-bold tw:mb-2">Lista de logros</h1>
+        @foreach (var achievement in user.Achievements)
+        {
+            <AchievementMiniCard Achievement="achievement" />
+        }
     </div>
 </div>
 

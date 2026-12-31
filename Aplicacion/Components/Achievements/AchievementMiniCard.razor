@@ -1,0 +1,66 @@
+﻿@using Data.DTOs
+@using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
+
+<div class="tw:flex tw:justify-between tw:items-center tw:p-4 tw:gap-4
+    @(GetBackgroundColor(Achievement.Range))
+    tw:text-[var(--primary-colour)]
+    tw:rounded-xl">
+    <div class="tw:flex tw:gap-6 tw:px-4 tw:justify-start tw:items-center">
+        <FluentIcon Value="@AchievementIcon" Color="@Color.Custom" CustomColor="var(--primary-colour)" />
+        <span class="tw:text-xl tw:font-bold">@Achievement.Title</span>
+    </div>
+
+    <div class="tw:px-4">
+        <FluentIcon Value="@(new Icons.Regular.Size48.Delete())" Color="@Color.Custom" CustomColor="red" />
+    </div>
+</div>
+
+
+@code {
+    [Parameter]
+    public AchievementDto Achievement { get; set; } = new AchievementDto();
+
+    private Icon AchievementIcon => Achievement.Icon switch
+    {
+        "Water" => new Icons.Regular.Size48.Water(),
+        "Teaching" => new Icons.Regular.Size48.Teaching(),
+        "ScanCamera" => new Icons.Regular.Size48.ScanCamera(),
+        "AnimalPawPrint" => new Icons.Regular.Size48.AnimalPawPrint(),
+        "Tent" => new Icons.Regular.Size48.Tent(),
+        "Trophy" or "Throphy" => new Icons.Regular.Size48.Trophy(),
+        "XboxController" => new Icons.Regular.Size48.XboxController(),
+        "Shield" => new Icons.Regular.Size48.Shield(),
+        "PeopleStar" => new Icons.Regular.Size48.PeopleStar(),
+        "WeatherSunnyLow" => new Icons.Regular.Size48.WeatherSunnyLow(),
+        "PersonTag" => new Icons.Regular.Size48.PersonTag(),
+        "AddStarburst" => new Icons.Regular.Size48.AddStarburst(),
+        _ => new Icons.Regular.Size48.Trophy()
+    };
+
+    string GetBackgroundColor(int? type)
+    {
+        var color = "#58945d";
+        if (type == null)
+            return $"tw:bg-[{color}]";
+
+        if (type == 1)
+        {
+            color = "#C26157";
+        }
+        else if (type == 2)
+        {
+            color = "#A1A1A1";
+        }
+        else if (type == 3)
+        {
+            color = "#DEC018";
+        }
+        else if (type == 4)
+        {
+            color = "#AD18DE";
+        }
+
+        return $"tw:bg-[{color}]";
+    }
+
+}
