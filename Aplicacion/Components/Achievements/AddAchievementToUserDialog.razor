@@ -1,0 +1,78 @@
+﻿@using Data.DTOs
+@using Data.Models
+@inject HttpClient _httpClient
+@inherits FluentDialogInstance
+
+<FluentDialogBody>
+    <TitleTemplate>
+        <h1 class="tw:w-full tw:text-center tw:text-lg tw:font-bold">Añade el logro</h1>
+    </TitleTemplate>
+    <ChildContent>
+        <div class="tw:flex tw:flex-col tw:w-full tw:h-full tw:p-4">
+            <FluentSelect Label="Selecciona el perfil"
+                          Placeholder="Selecciona un perfil"
+                          Items="@userList"
+                          OptionText="@(user => user.Name)"
+                          OptionValue="@(user => user.Id)"
+                          @bind-Value="@selectedUserId" />
+        </div>
+    </ChildContent>
+    <ActionTemplate>
+            <FluentButton Disabled="@(selectedUserId == 0)"
+                      OnClick="@(() => OnActionClickedAsync(true))">
+                Guardar
+            </FluentButton>
+            <FluentButton OnClick="@(() => DialogInstance.CancelAsync())">
+                Cancelar
+            </FluentButton>
+
+    </ActionTemplate>
+</FluentDialogBody>
+
+@code {
+    [Parameter]
+    public int AchievementID { get; set; }
+
+    List<User> userList = new List<User>();
+    int selectedUserId;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        var userResults = await _httpClient.GetFromJsonAsync<User[]>("api/user/getallusers");
+        userList = userResults?.ToList() ?? new List<User>();
+        StateHasChanged();
+    }
+
+    protected override async Task OnActionClickedAsync(bool primary)
+    {
+        if (primary)
+        {
+            try
+            {
+                var AddAchievementDto = new UpdateAchievementOnUser
+                {
+                    AchievementId = AchievementID,
+                    UserId = selectedUserId,
+                    IsAdding = true
+                };
+                await _httpClient.PutAsJsonAsync<UpdateAchievementOnUser>("api/achievement/UpdateAchievementToUser", AddAchievementDto);
+
+                await DialogInstance.CloseAsync();
+                return;
+            }
+            catch
+            {
+                await DialogInstance.CancelAsync();
+                return;
+            }
+        }
+        else
+        {
+            await DialogInstance.CancelAsync();
+            return;
+        }
+    }
+}

@@ -1,5 +1,8 @@
-﻿@using Data.Models
+﻿@using System.Diagnostics
+@using Data.Models
 @using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
+@inject IDialogService _dialogService
+@inject NavigationManager _navigationManager
 
 <div class="tw:grid tw:grid-rows-[60px_50px_auto] tw:justify-center tw:items-baseline
                 tw:h-[300px]
@@ -7,26 +10,28 @@
                 tw:p-3 tw:gap-6 
                 tw:rounded-3xl 
                 tw:inset-shadow-sm tw:shadow-md
-                tw:transition-transform tw:duration-150 tw:active:scale-95">
-        <div class="tw:flex tw:justify-center tw:items-center">
-            <p class="tw:font-bold tw:text-xl tw:text-center"> @Logro.Title</p>
-        </div>
-        <div class="tw:flex tw:justify-center">
-        @if (!Logro.IsSecret)
-        {
-            <FluentIcon Value="@AchievementIcon" Color="@Color.Default" />
-        }
-        else
-        {
-            <FluentIcon Value="@(new Icons.Regular.Size48.CircleHint())" Color="@Color.Default" />
-        }
-        </div>
-        <div class="tw:w-full">
-            <h2 class="tw:text-base tw:text-start">Descripción:</h2>
-            <p class="tw:text-xs tw:text-start">@(!Logro.IsSecret ? Logro.Description : "? ? ?")</p>
-        </div>
+                tw:transition-transform tw:duration-150 tw:active:scale-95"
+           @onclick="OpenAddAchievementDialog">
+    <div class="tw:flex tw:justify-center tw:items-center">
+        <p class="tw:font-bold tw:text-xl tw:text-center"> @Logro.Title</p>
     </div>
+    <div class="tw:flex tw:justify-center">
+    @if (!Logro.IsSecret)
+    {
+        <FluentIcon Value="@AchievementIcon" Color="@Color.Default" />
+    }
+    else
+    {
+        <FluentIcon Value="@(new Icons.Regular.Size48.CircleHint())" Color="@Color.Default" />
+    }
+    </div>
+    <div class="tw:w-full">
+        <h2 class="tw:text-base tw:text-start">Descripción:</h2>
+        <p class="tw:text-xs tw:text-start">@(!Logro.IsSecret ? Logro.Description : "? ? ?")</p>
+    </div>
+</div>
 
+@* Esto es para añadir los colores de tailwind, si no tailwind no los genera *@
 <div class="tw:bg-[#C26157] tw:bg-[#A1A1A1] tw:bg-[#DEC018] tw:bg-[#AD18DE] tw:bg-[#58945d]"
     style="display: none;">
 </div>
@@ -76,5 +81,21 @@
         }
 
         return $"tw:bg-[{color}]";
+    }
+
+    async Task OpenAddAchievementDialog()
+    {
+        var result = await _dialogService.ShowDialogAsync<AddAchievementToUserDialog>(options =>
+        {
+            options.Parameters.Add("AchievementID", Logro.ID);
+            options.Modal = false;
+            options.Width = "500px";
+            options.Padding = "24px";
+        });
+
+        if (!result.Cancelled)
+        {
+            // toast con el notificationManager
+        }
     }
 }

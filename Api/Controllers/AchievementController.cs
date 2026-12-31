@@ -1,4 +1,5 @@
 ﻿using Api.Managers;
+using Data.DTOs;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers;
@@ -19,6 +20,21 @@ public class AchievementController(AchievementManager achievementManager) : Cont
         catch
         {
             return StatusCode(500, "An error occurred while retrieving achievements.");
+        }
+    }
+
+    [HttpPut]
+    [Route("[action]")]
+    public async Task<IActionResult> UpdateAchievementToUser([FromBody] UpdateAchievementOnUser dto)
+    {
+        try
+        {
+            await achievementManager.UpdateAchievementToUser(dto);
+            return Ok();
+        }
+        catch
+        {
+            return StatusCode(500, "An error occurred on UpdateAchievementToUser.");
         }
     }
 }

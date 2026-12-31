@@ -24,6 +24,8 @@
     --tw-text-sm--line-height: calc(1.25 / 0.875);
     --tw-text-base: 1rem;
     --tw-text-base--line-height: calc(1.5 / 1);
+    --tw-text-lg: 1.125rem;
+    --tw-text-lg--line-height: calc(1.75 / 1.125);
     --tw-text-xl: 1.25rem;
     --tw-text-xl--line-height: calc(1.75 / 1.25);
     --tw-text-2xl: 1.5rem;
@@ -235,6 +237,9 @@
   .tw\:h-\[var\(--circle-height\)\] {
     height: var(--circle-height);
   }
+  .tw\:h-full {
+    height: 100%;
+  }
   .tw\:w-\[30px\] {
     width: 30px;
   }
@@ -421,6 +426,10 @@
   .tw\:text-base {
     font-size: var(--tw-text-base);
     line-height: var(--tw-leading, var(--tw-text-base--line-height));
+  }
+  .tw\:text-lg {
+    font-size: var(--tw-text-lg);
+    line-height: var(--tw-leading, var(--tw-text-lg--line-height));
   }
   .tw\:text-sm {
     font-size: var(--tw-text-sm);
