@@ -3,7 +3,7 @@
 @using Data.Models
 @inject HttpClient _httpClient
 
-<div class="tw:flex tw:flex-col tw:gap-2 tw:p-2">
+<div class="tw:p-6 tw:flex tw:flex-col tw:gap-6">
     @foreach (var reclamacion in reclamaciones)
     {
         <ReclamacionCard Reclamacion="@reclamacion" />

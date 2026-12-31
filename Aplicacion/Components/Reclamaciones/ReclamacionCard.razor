@@ -1,11 +1,10 @@
 ﻿@using Data.Models
 
-<div class="tw:flex tw:flex-col tw:gap-2 tw:bg-[#FEF8EC] tw:p-2 tw:rounded-xl tw:border-px tw:border-black">
-    <div class="tw:flex tw:justify-between tw\:items-center">
-        <h5 class="tw:font-bold">@Reclamacion.UserName</h5>
-        <span class="tw:text-sm tw:text-gray-500">@Reclamacion.Date</span>
+<div class="tw:flex tw:flex-col tw:gap-2 tw:bg-[#FEF8EC] tw:p-6 tw:rounded-xl tw:border-px tw:border-black">
+    <div class="tw:flex tw:justify-between tw:items-center">
+        <span class="tw:font-bold tw:text-black tw:text-xl tw:font-bold">@Reclamacion.UserName</span>
+        <span class="tw:text-base tw:text-black">@Reclamacion.Date</span>
     </div>
-    <span class="tw:text-sm tw:text-gray-500">------</span>
     <p class="tw:text-gray-700">@Reclamacion.Description</p>
 </div>
 
