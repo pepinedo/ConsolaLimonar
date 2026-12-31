@@ -3,25 +3,28 @@
 @using Data.Models
 @inject HttpClient _httpClient
 
-<div class="tw:bg-[blue] tw:rounded-xl tw:border-px tw:border-black tw:shadow-md tw:mt-2 tw:p-2">
-    <EditForm class="tw:flex tw:flex-col tw:gap-4"
-              Model="@newReclamationForm" OnValidSubmit="@HandleValidSubmit" FormName="newReclamationForm">
-        <DataAnnotationsValidator />
-        <ValidationSummary />
-        <div class="tw:flex tw:flex-col tw:gap-2">
-            <label>
-                Nombre de usuario
-                <InputText @bind-Value="newReclamationForm.UserName" />
-            </label>
-        </div>
-        <div class="tw:flex tw:flex-col tw:gap-2">
-            <label>
-                Descripción:
-                <InputTextArea @bind-Value="newReclamationForm.Description" />
-            </label>
-        </div>
-        <Button Text="Crear Reclamación" Type="submit" IsLoading="@Loading" />
-    </EditForm>
+<div class="tw:flex tw:justify-center tw:items-center">
+    <div class="tw:flex tw:flex-col tw:gap-4 tw:bg-[var(--secondary-colour)] tw:w-[70%] tw:mt-[10%] tw:rounded-3xl">
+        <EditForm Model="@newReclamationForm" OnValidSubmit="@HandleValidSubmit" FormName="newReclamationForm">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <div class="tw:flex tw:flex-col tw:p-6 tw:gap-4">
+                <h1 class="tw:text-center">Crear reclamación</h1>
+
+                <div class="tw:flex tw:flex-col">
+                    <label for="userName">Nombre de usuario:</label>
+                    <InputText id="userName" @bind-Value="newReclamationForm.UserName" class="tw:border tw:border-gray-300 tw:rounded tw:px-2 tw:py-1" />
+                </div>
+
+                <div class="tw:flex tw:flex-col">
+                    <label for="description">Descripción:</label>
+                    <InputTextArea id="description" @bind-Value="newReclamationForm.Description" class="tw:border tw:border-gray-300 tw:rounded tw:px-2 tw:py-1 tw:h-[30px]" />
+                </div>
+
+                <Button Text="Crear Reclamación" Type="submit" IsLoading="@Loading" />
+            </div>
+        </EditForm>
+    </div>
 </div>
 
 <BackToReclamacionesButton />
