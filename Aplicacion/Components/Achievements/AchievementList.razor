@@ -1,4 +1,4 @@
-﻿@using Data.Models
+﻿@using Data.DTOs
 @inject HttpClient HttpClient
 @inject ILogger<AchievementList> Logger
 
@@ -10,20 +10,20 @@
 </div>
 
 @code {
-    List<Achievement> Achievements = new List<Achievement>();
+    List<AchievementDto> Achievements = new List<AchievementDto>();
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
-            var result = await HttpClient.GetFromJsonAsync<List<Achievement>>("api/Achievement/GetAllAchievements");
-            Achievements = result ?? new List<Achievement>();
+            var result = await HttpClient.GetFromJsonAsync<List<AchievementDto>>("api/Achievement/GetAllAchievements");
+            Achievements = result ?? new List<AchievementDto>();
             Achievements = Achievements.OrderByDescending(a => a.Title).ToList();
         }
         catch (Exception ex)
         {
             Logger.LogError(ex, "Error loading achievements.");
-            Achievements = new List<Achievement>();
+            Achievements = new List<AchievementDto>();
         }
     }
 }

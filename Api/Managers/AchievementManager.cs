@@ -7,10 +7,20 @@ namespace Api.Managers;
 
 public class AchievementManager(DataContext dataContext)
 {
-    public List<Achievement> GetAllAchievements()
+    public List<AchievementDto> GetAllAchievements()
     {
-        var achievements = dataContext.Achievements.ToList();
-        return achievements;
+        return dataContext.Achievements
+            .Select(achievement => new AchievementDto
+            {
+                ID = achievement.ID,
+                Title = achievement.Title,
+                Description = achievement.Description,
+                IsSecret = achievement.IsSecret,
+                IsUnique = achievement.IsUnique,
+                Range = achievement.Range,
+                Icon = achievement.Icon
+            })
+            .ToList();
     }
 
     public async Task UpdateAchievementToUser(UpdateAchievementOnUser dto)

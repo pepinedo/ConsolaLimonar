@@ -16,5 +16,5 @@ public class UserDto
 
     public DateTime CreationDate { get; set; }
 
-    public List<int> AchievementIds { get; set; } = new();
+    public List<AchievementDto> Achievements { get; set; } = new();
 }

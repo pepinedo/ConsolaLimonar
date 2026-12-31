@@ -1,5 +1,5 @@
 ﻿@using System.Diagnostics
-@using Data.Models
+@using Data.DTOs
 @using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons
 @inject IDialogService _dialogService
 @inject NavigationManager _navigationManager
@@ -39,7 +39,7 @@
 
 @code {
     [Parameter]
-    public Achievement Logro { get; set; } = new();
+    public AchievementDto Logro { get; set; } = new();
 
     private Icon AchievementIcon => Logro.Icon switch
     {

@@ -89,6 +89,15 @@ public class UserManager(DataContext _dataContext)
         BeerCount = user.BeerCount,
         VisitCount = user.VisitCount,
         CreationDate = user.CreationDate,
-        AchievementIds = user.Achievements.Select(achievement => achievement.ID).ToList()
+        Achievements = user.Achievements.Select(achievement => new AchievementDto
+        {
+            ID = achievement.ID,
+            Title = achievement.Title,
+            Description = achievement.Description,
+            IsSecret = achievement.IsSecret,
+            IsUnique = achievement.IsUnique,
+            Range = achievement.Range,
+            Icon = achievement.Icon
+        }).ToList()
     };
 }

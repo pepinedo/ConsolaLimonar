@@ -1,7 +1,7 @@
 ﻿@page "/achievements"
 
 @using Aplicacion.Components.Achievements
-@using Data.Models
+@using Data.DTOs
 @inject HttpClient HttpClient
 @inject ILogger<Achievements> Logger
 
@@ -13,20 +13,20 @@
 </div>
 
 @code {
-    List<Achievement> AchievementList = new List<Achievement>();
+    List<AchievementDto> AchievementList = new List<AchievementDto>();
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
-            var result = await HttpClient.GetFromJsonAsync<List<Achievement>>("api/Achievement/GetAllAchievements");
-            AchievementList = result ?? new List<Achievement>();
+            var result = await HttpClient.GetFromJsonAsync<List<AchievementDto>>("api/Achievement/GetAllAchievements");
+            AchievementList = result ?? new List<AchievementDto>();
             AchievementList = AchievementList.OrderBy(a => a.Title).ToList();
         }
         catch (Exception ex)
         {
             Logger.LogError(ex, "Error loading achievements.");
-            AchievementList = new List<Achievement>();
+            AchievementList = new List<AchievementDto>();
         }
     }
 }
