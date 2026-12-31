@@ -11,6 +11,8 @@ namespace Data.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.Sql("DELETE FROM \"Achievements\";");
+            migrationBuilder.Sql("DELETE FROM \"Users\";");
+            migrationBuilder.Sql("DELETE FROM \"Reclamations\";");
 
             migrationBuilder.InsertData(
                 table: "Achievements",
@@ -32,10 +34,10 @@ namespace Data.Migrations
                     { "Cliente VIP 2", "Haber venido a esta casa 10 veces.", "PeopleStar", 2, false },
                     { "Cliente VIP 3", "Haber venido a esta casa 20 veces.", "PeopleStar", 3, false },
                     { "Amanecer", "Ver el amanecer en la terraza del salón.", "WeatherSunnyLow", null, false },
-                    { "Melómano", "Haber escuchado todos los discos de Carlos.", "WeatherSunnyLow", null, false },
+                    { "Melómano", "Haber escuchado todos los discos de Carlos.", "WeatherSunnyLow", 4, false },
                     { "Pintoresco", "Venir vestido de tal manera que podamos darte este logro. Si, es totalmente subjetivo.", "PersonTag", null, false },
                     { "Logro encontrado", "Crear un logro.", "AddStarburst", null, false },
-                    // { "Amante de lo analógico", "Elegir un vinilo y ponerlo, sin que nadie te lo diga.", "HandOpenHeart", null, false }
+                    { "Amante de lo analógico", "Elegir un vinilo y ponerlo, sin que nadie te lo diga.", "HandOpenHeart", null, true },
                 });
         }
 
@@ -43,6 +45,8 @@ namespace Data.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.Sql("DELETE FROM \"Achievements\";");
+            migrationBuilder.Sql("DELETE FROM \"Users\";");
+            migrationBuilder.Sql("DELETE FROM \"Reclamations\";");
         }
     }
 }

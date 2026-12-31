@@ -53,19 +53,6 @@ namespace Data.Migrations
                 name: "IX_UserAchievements_AchievementId",
                 table: "UserAchievements",
                 column: "AchievementId");
-
-            migrationBuilder.InsertData(
-                table: "Achievements",
-                columns: new[] { "Title", "Description", "Icon" },
-                values: new object[,]
-                {
-                    { "Patitos", "Conseguir los 5 patitos escondidos.", "" },
-                    { "Lamida perruna", "Que Arwen te lama la cara", "" },
-                    { "Acampada", "Pasar un finde entero en la casa", "" },
-                    { "Alcoholismo bronce", "Beber 10 cervezas", "" },
-                    { "Alcoholismo plata", "Beber 100 cervezas", "" },
-                    { "Alcoholismo oro", "Beber 1000 cervezas", "" },
-                });
         }
 
         /// <inheritdoc />
